@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project 09 — Real-Time Network Forensics</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface-1: #191919; --surface-2: #222222; --grid: #303030;
+    --text-primary: #efefef; --text-secondary: #9c9c9c;
+    --series-1: #338ced;
+    --critical: #dc3c3d; --serious: #f18a59; --warning: #fbb315; --good: #0aac23; --low: #338ced;
+    --mono: ui-monospace, "JetBrains Mono", "Fira Code", Menlo, Consolas, monospace;
+    --sans: Inter, "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--text-primary); font: 14px/1.45 var(--sans); }
+  header { display: flex; align-items: center; gap: 16px; padding: 14px 22px; border-bottom: 1px solid var(--grid);
+           background: var(--surface-1); position: sticky; top: 0; z-index: 2; }
+  header h1 { font-size: 17px; margin: 0; font-weight: 650; letter-spacing: .2px; }
+  header .sub { color: var(--text-secondary); font-size: 12.5px; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px;
+          background: var(--surface-2); font-size: 12px; color: var(--text-secondary); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--good); }
+  .dot.live { animation: pulse 1.4s infinite; }
+  .dot.done { background: var(--text-secondary); }
+  @keyframes pulse { 0%,100% { opacity: 1 } 50% { opacity: .25 } }
+  .spacer { flex: 1; }
+  a.btn { color: var(--text-primary); text-decoration: none; border: 1px solid var(--grid); padding: 5px 12px;
+          border-radius: 6px; font-size: 12.5px; background: var(--surface-2); }
+  a.btn:hover { border-color: var(--series-1); }
+  main { padding: 18px 22px 40px; display: grid; gap: 16px; grid-template-columns: repeat(12, 1fr); }
+  .card { background: var(--surface-1); border: 1px solid #262626; border-radius: 10px; padding: 14px 16px; min-width: 0; }
+  .card h2 { margin: 0 0 10px; font-size: 12px; text-transform: uppercase; letter-spacing: .8px;
+             color: var(--text-secondary); font-weight: 600; }
+  .kpis { grid-column: span 12; display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+  .kpi .v { font-size: 26px; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .kpi .l { color: var(--text-secondary); font-size: 12px; }
+  .sev-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+  .sev { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 650; padding: 2px 8px;
+         border-radius: 4px; letter-spacing: .3px; white-space: nowrap; }
+  .sev::before { font-size: 10px; }
+  .sev.critical { background: var(--critical); color: #fff; } .sev.critical::before { content: "⬣"; }
+  .sev.high { background: var(--serious); color: #0b0b0b; } .sev.high::before { content: "▲"; }
+  .sev.medium { background: var(--warning); color: #0b0b0b; } .sev.medium::before { content: "◆"; }
+  .sev.low { background: var(--low); color: #fff; } .sev.low::before { content: "●"; }
+  .sev.info { background: #555; color: #fff; } .sev.info::before { content: "○"; }
+  .traffic { grid-column: span 8; }
+  .protocols { grid-column: span 4; }
+  .alerts { grid-column: span 8; }
+  .side { grid-column: span 4; display: grid; gap: 16px; align-content: start; }
+  .evidence { grid-column: span 12; }
+  canvas { width: 100%; display: block; }
+  .chart-wrap { position: relative; }
+  .tip { position: absolute; pointer-events: none; background: #000; border: 1px solid var(--grid); padding: 6px 9px;
+         border-radius: 6px; font-size: 12px; white-space: nowrap; display: none; font-variant-numeric: tabular-nums; }
+  .bar-row { display: grid; grid-template-columns: 70px 1fr 64px; align-items: center; gap: 10px; margin: 7px 0; font-size: 12.5px; }
+  .bar-track { height: 10px; background: var(--surface-2); border-radius: 4px; overflow: hidden; }
+  .bar { height: 100%; background: var(--series-1); border-radius: 0 4px 4px 0; transition: width .5s; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; color: var(--text-secondary); }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th { text-align: left; color: var(--text-secondary); font-weight: 600; font-size: 11.5px; text-transform: uppercase;
+       letter-spacing: .5px; padding: 6px 8px; border-bottom: 1px solid var(--grid); }
+  td { padding: 8px; border-bottom: 1px solid #242424; vertical-align: top; }
+  tr.alert-row { cursor: pointer; }
+  tr.alert-row:hover td { background: #1f1f1f; }
+  tr.new td { animation: flash 2.5s ease-out; }
+  @keyframes flash { 0% { background: #3a2a10; } 100% { background: transparent; } }
+  .mono { font-family: var(--mono); font-size: 12px; }
+  .nowrap { white-space: nowrap; }
+  .muted { color: var(--text-secondary); }
+  .detail td { background: #151515; }
+  .detail ul { margin: 6px 0 0 18px; padding: 0; }
+  .detail li { font-family: var(--mono); font-size: 11.5px; color: #cfcfcf; margin: 2px 0; word-break: break-all; }
+  .count { font-variant-numeric: tabular-nums; font-weight: 650; }
+  .empty { color: var(--text-secondary); padding: 26px 0; text-align: center; }
+  .rule-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .rule { font-size: 12px; padding: 6px 8px; border-radius: 6px; background: var(--surface-2); color: var(--text-secondary);
+          display: flex; justify-content: space-between; gap: 6px; }
+  .rule.on { color: var(--text-primary); outline: 1px solid var(--serious); }
+  .rule .st { font-size: 11px; }
+  .rule.on .st { color: var(--serious); }
+  .hash { word-break: break-all; }
+  @media (max-width: 1100px) { .traffic,.protocols,.alerts,.side { grid-column: span 12; } .kpis { grid-template-columns: repeat(3,1fr);} }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Real-Time Network Forensics Monitor</h1>
+    <div class="sub">Project 09 · Network Session Reconstruction · <span id="source">—</span></div>
+  </div>
+  <span class="pill"><span class="dot live" id="statusDot"></span><span id="status">connecting</span></span>
+  <span class="pill" id="clock">—</span>
+  <div class="spacer"></div>
+  <a class="btn" href="/api/alerts.csv">Alerts CSV</a>
+  <a class="btn" href="/api/report">Incident report</a>
+</header>
+
+<main>
+  <section class="kpis">
+    <div class="card kpi"><div class="l">Packets analysed</div><div class="v" id="kPackets">0</div></div>
+    <div class="card kpi"><div class="l">Data volume</div><div class="v" id="kBytes">0</div></div>
+    <div class="card kpi"><div class="l">Current rate</div><div class="v" id="kRate">0</div></div>
+    <div class="card kpi"><div class="l">Traffic window (packet time)</div><div class="v" id="kSpan">0 s</div></div>
+    <div class="card kpi"><div class="l">Alerts</div><div class="v" id="kAlerts">0</div></div>
+    <div class="card kpi"><div class="l">By severity</div><div class="sev-row" id="kSev"></div></div>
+  </section>
+
+  <section class="card traffic">
+    <h2>Packets per second (last 90 s)</h2>
+    <div class="chart-wrap"><canvas id="rateChart" height="190"></canvas><div class="tip" id="rateTip"></div></div>
+  </section>
+
+  <section class="card protocols">
+    <h2>Protocols (packets)</h2>
+    <div id="protoBars"></div>
+  </section>
+
+  <section class="card alerts">
+    <h2>Alerts — highest severity first · click a row for evidence</h2>
+    <table>
+      <thead><tr><th>Severity</th><th>Rule</th><th>Detection</th><th>Source → Target</th><th>ATT&amp;CK</th><th>Hits</th><th>First seen (UTC)</th></tr></thead>
+      <tbody id="alertBody"><tr><td colspan="7" class="empty">No alerts yet — monitoring…</td></tr></tbody>
+    </table>
+  </section>
+
+  <div class="side">
+    <section class="card">
+      <h2>Detection rules</h2>
+      <div class="rule-grid" id="rules"></div>
+    </section>
+    <section class="card">
+      <h2>Top talkers (bytes)</h2>
+      <table><tbody id="talkers"></tbody></table>
+    </section>
+  </div>
+
+  <section class="card evidence">
+    <h2>Sealed evidence &amp; chain of custody</h2>
+    <table>
+      <thead><tr><th>UTC</th><th>Action</th><th>Item</th><th>SHA-256</th><th>Note</th></tr></thead>
+      <tbody id="custody"></tbody>
+    </table>
+    <div class="muted" style="margin-top:8px;font-size:12px">Session folder: <span class="mono" id="session"></span></div>
+  </section>
+</main>
+
+<script>
+const BOOT = /*__BOOT__*/null;
+const RULES = [
+  ["SSH-001","Repeated SSH sessions"],["SSH-002","SSH brute force"],["SSH-003","Scripted SSH client"],
+  ["WEB-001","SQL injection"],["WEB-002","Attack-tool user agent"],["WEB-003","INTO OUTFILE staging"],
+  ["WEB-004","Exfiltration after SQLi"],["WEB-005","Cleartext credentials"],["DNS-001","dnscat2 signature"],
+  ["DNS-002","DNS tunnelling"],["C2-001","Periodic beaconing"],["C2-002","SNI on many IPs"],
+  ["C2-003","Large upload to C2"],["NET-001","Port scan"]];
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmtN = n => n.toLocaleString("en-US");
+function fmtB(b){ const u=["B","KB","MB","GB"]; let i=0; while(b>=1024&&i<3){b/=1024;i++;} return (i?b.toFixed(1):b)+" "+u[i]; }
+function fmtS(s){ if(s<60) return s.toFixed(1)+" s"; if(s<3600) return Math.floor(s/60)+"m "+Math.round(s%60)+"s"; return (s/3600).toFixed(1)+" h"; }
+let seen = new Set(), open = new Set(), lastRate = [];
+
+function render(s){
+  $("source").textContent = (s.mode === "live" ? "live interface " : "replay of ") + s.source;
+  $("status").textContent = s.status;
+  $("statusDot").className = "dot " + (s.finished ? "done" : "live");
+  $("clock").textContent = s.now_utc.replace("T"," ").replace("Z"," UTC");
+  $("kPackets").textContent = fmtN(s.packets);
+  $("kBytes").textContent = fmtB(s.bytes);
+  $("kRate").textContent = fmtN(s.pps) + " pps";
+  $("kSpan").textContent = fmtS(s.capture_span || 0);
+  $("kAlerts").textContent = s.alert_total;
+  $("kSev").innerHTML = ["critical","high","medium","low"].map(k =>
+     `<span class="sev ${k}">${k.toUpperCase()} ${s.severity[k]}</span>`).join("");
+  // protocols
+  const pmax = Math.max(1, ...s.protocols.map(p => p[1]));
+  $("protoBars").innerHTML = s.protocols.length ? s.protocols.map(([k,v]) =>
+     `<div class="bar-row" title="${esc(k)}: ${fmtN(v)} packets"><span>${esc(k)}</span>
+      <div class="bar-track"><div class="bar" style="width:${(v/pmax*100).toFixed(1)}%"></div></div>
+      <span class="num">${fmtN(v)}</span></div>`).join("") : '<div class="empty">waiting for packets</div>';
+  // alerts
+  const body = $("alertBody");
+  if (!s.alerts.length) body.innerHTML = '<tr><td colspan="7" class="empty">No alerts yet — monitoring…</td></tr>';
+  else body.innerHTML = s.alerts.map(a => {
+    const isNew = !seen.has(a.id) && seen.size + (BOOT ? 0 : 0) >= 0 && window._booted;
+    const row = `<tr class="alert-row ${isNew ? "new" : ""}" data-id="${a.id}">
+      <td><span class="sev ${a.severity}">${a.severity.toUpperCase()}</span></td>
+      <td class="mono nowrap">${esc(a.rule)}</td><td><b>${esc(a.title)}</b><div class="muted" style="font-size:12px">${esc(a.description)}</div></td>
+      <td class="mono">${esc(a.src)} → ${esc(a.dst)}</td><td class="mono">${esc(a.mitre)}</td>
+      <td class="count">${fmtN(a.count)}</td><td class="mono nowrap">${esc(a.first_seen_utc.slice(11))}</td></tr>`;
+    const det = open.has(a.id) ? `<tr class="detail"><td colspan="7"><b>Evidence</b> (latest)
+      <ul>${a.evidence.map(e => `<li>${esc(e)}</li>`).join("")}</ul>
+      <div class="muted" style="margin-top:6px;font-size:12px">First ${esc(a.first_seen_utc)} · last ${esc(a.last_seen_utc)}</div></td></tr>` : "";
+    return row + det; }).join("");
+  s.alerts.forEach(a => seen.add(a.id));
+  window._booted = true;
+  // rules
+  const fired = new Set(s.rules_fired);
+  $("rules").innerHTML = RULES.map(([id,name]) =>
+     `<div class="rule ${fired.has(id) ? "on" : ""}"><span><span class="mono">${id}</span> ${name}</span>
+      <span class="st">${fired.has(id) ? "FIRED" : "armed"}</span></div>`).join("");
+  // talkers
+  $("talkers").innerHTML = s.talkers.length ? s.talkers.map(t =>
+     `<tr><td class="mono">${esc(t.pair)}</td><td class="num">${fmtB(t.bytes)}</td></tr>`).join("")
+     : '<tr><td class="empty">—</td></tr>';
+  // custody
+  const rows = s.custody.slice().reverse();
+  $("custody").innerHTML = rows.map(c => `<tr><td class="mono">${esc(c.utc.slice(11))}</td><td>${esc(c.action)}</td>
+     <td class="mono">${esc(c.item.split("/").pop())}</td><td class="mono hash">${esc(c.sha256 || "—")}</td>
+     <td class="muted">${esc(c.note)}</td></tr>`).join("");
+  $("session").textContent = s.session;
+  lastRate = s.rate; drawRate();
+}
+
+function drawRate(){
+  const cv = $("rateChart"), dpr = window.devicePixelRatio || 1;
+  const W = cv.clientWidth, H = 190; cv.width = W*dpr; cv.height = H*dpr;
+  const g = cv.getContext("2d"); g.scale(dpr,dpr); g.clearRect(0,0,W,H);
+  const pad = {l:44,r:10,t:10,b:22}, iw = W-pad.l-pad.r, ih = H-pad.t-pad.b;
+  const data = lastRate, n = Math.max(data.length, 2);
+  const max = Math.max(5, ...data.map(d => d.p)); const nice = Math.pow(10, Math.floor(Math.log10(max)));
+  const top = Math.ceil(max/nice)*nice;
+  g.font = "11px " + getComputedStyle(document.body).fontFamily; g.fillStyle = "#9c9c9c"; g.strokeStyle = "#303030"; g.lineWidth = 1;
+  for (let i=0;i<=4;i++){ const y = pad.t + ih - ih*i/4; g.beginPath(); g.moveTo(pad.l,y+.5); g.lineTo(W-pad.r,y+.5); g.stroke();
+    g.textAlign="right"; g.fillText(fmtN(Math.round(top*i/4)), pad.l-6, y+4); }
+  g.textAlign="center"; g.fillText("−90 s", pad.l+8, H-5); g.fillText("now", W-pad.r-12, H-5);
+  if (!data.length) return;
+  const x = i => pad.l + iw * (i + (90 - data.length)) / 89, y = v => pad.t + ih - ih * v / top;
+  g.beginPath(); data.forEach((d,i) => i ? g.lineTo(x(i),y(d.p)) : g.moveTo(x(i),y(d.p)));
+  g.lineTo(x(data.length-1), pad.t+ih); g.lineTo(x(0), pad.t+ih); g.closePath();
+  g.fillStyle = "rgba(51,140,237,.16)"; g.fill();
+  g.beginPath(); data.forEach((d,i) => i ? g.lineTo(x(i),y(d.p)) : g.moveTo(x(i),y(d.p)));
+  g.strokeStyle = "#338ced"; g.lineWidth = 2; g.lineJoin = "round"; g.stroke();
+  cv._geom = {x, y, pad, iw, data};
+}
+$("rateChart").addEventListener("mousemove", e => {
+  const cv = e.currentTarget, G = cv._geom, tip = $("rateTip"); if (!G || !G.data.length) return;
+  const r = cv.getBoundingClientRect(), mx = e.clientX - r.left;
+  let best = 0, bd = 1e9; G.data.forEach((d,i) => { const dd = Math.abs(G.x(i)-mx); if (dd<bd){bd=dd;best=i;} });
+  const d = G.data[best]; const t = new Date(d.t*1000).toISOString().slice(11,19);
+  tip.style.display = "block"; tip.innerHTML = `${t} UTC<br><b>${fmtN(d.p)}</b> packets · ${fmtB(d.b)}`;
+  tip.style.left = Math.min(G.x(best)+10, r.width-150) + "px"; tip.style.top = "8px";
+});
+$("rateChart").addEventListener("mouseleave", () => $("rateTip").style.display = "none");
+$("alertBody").addEventListener("click", e => {
+  const tr = e.target.closest("tr.alert-row"); if (!tr) return; const id = +tr.dataset.id;
+  open.has(id) ? open.delete(id) : open.add(id); if (window._last) render(window._last);
+});
+window.addEventListener("resize", drawRate);
+function onState(s){ window._last = s; render(s); }
+if (BOOT) onState(BOOT);
+// Reconnect with exponential back-off and give up after ~5 minutes, so a tab left open after the
+// monitor stops does not generate periodic traffic (which C2-001 would rightly flag as beaconing).
+let retry = 0;
+function connect(){
+  const es = new EventSource("/api/stream");
+  es.onopen = () => { retry = 0; };
+  es.onmessage = ev => onState(JSON.parse(ev.data));
+  es.onerror = () => {
+    es.close();
+    if (retry >= 8) { $("status").textContent = "monitor stopped — reload to reconnect"; $("statusDot").className = "dot done"; return; }
+    const wait = Math.min(60000, 2000 * 2 ** retry++);
+    $("status").textContent = `disconnected — retry in ${Math.round(wait/1000)} s`;
+    setTimeout(connect, wait);
+  };
+}
+// ?static=1 renders the server-embedded snapshot only (used for screenshots/printing).
+if (!new URLSearchParams(location.search).has("static")) connect();
+</script>
+</body>
+</html>

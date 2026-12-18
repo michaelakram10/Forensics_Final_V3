@@ -1,0 +1,1036 @@
+{
+  "mode": "live",
+  "status": "finished",
+  "session": "20261218T120959Z_live_livedemo",
+  "source": "lo",
+  "started_utc": "2026-12-18T12:09:59Z",
+  "now_utc": "2026-12-18T12:12:26Z",
+  "uptime": 147.9,
+  "packets": 946,
+  "bytes": 293296,
+  "first_ts": 1797595803.189574,
+  "last_ts": 1797595925.5270855,
+  "capture_span": 122.338,
+  "pps": 0,
+  "bps": 0,
+  "rate": [
+    {
+      "t": 1797595854,
+      "p": 15,
+      "b": 5814
+    },
+    {
+      "t": 1797595855,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595856,
+      "p": 15,
+      "b": 5814
+    },
+    {
+      "t": 1797595857,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595858,
+      "p": 19,
+      "b": 96166
+    },
+    {
+      "t": 1797595859,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595860,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595861,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595862,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595863,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595864,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595863,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595864,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595865,
+      "p": 2,
+      "b": 150
+    },
+    {
+      "t": 1797595866,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595867,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595868,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595869,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595870,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595871,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595872,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595873,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595874,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595875,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595876,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595877,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595878,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595879,
+      "p": 6,
+      "b": 384
+    },
+    {
+      "t": 1797595880,
+      "p": 2,
+      "b": 150
+    },
+    {
+      "t": 1797595881,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595882,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595883,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595884,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595885,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595886,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595887,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595888,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595889,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595890,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595891,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595892,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595893,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595894,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595895,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595896,
+      "p": 2,
+      "b": 150
+    },
+    {
+      "t": 1797595897,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595898,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595899,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595900,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595901,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595902,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595903,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595904,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595905,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595906,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595907,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595908,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595909,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595910,
+      "p": 8,
+      "b": 534
+    },
+    {
+      "t": 1797595911,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595912,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595913,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595914,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595915,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595916,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595917,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595918,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595919,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595920,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595921,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595922,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595923,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595924,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595923,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595924,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595925,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595926,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595927,
+      "p": 2,
+      "b": 150
+    },
+    {
+      "t": 1797595928,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595929,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595930,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595931,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595932,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595933,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595934,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595935,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595936,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595937,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595938,
+      "p": 0,
+      "b": 0
+    },
+    {
+      "t": 1797595939,
+      "p": 0,
+      "b": 0
+    }
+  ],
+  "protocols": [
+    [
+      "SSH",
+      360
+    ],
+    [
+      "TLS",
+      199
+    ],
+    [
+      "HTTP",
+      179
+    ],
+    [
+      "TCP",
+      122
+    ],
+    [
+      "DNS",
+      86
+    ]
+  ],
+  "talkers": [
+    {
+      "pair": "127.0.0.1 \u2192 127.0.0.1",
+      "bytes": 162250,
+      "packets": 837
+    },
+    {
+      "pair": "127.0.0.1 \u2192 127.0.0.2",
+      "bytes": 106694,
+      "packets": 58
+    },
+    {
+      "pair": "127.0.0.2 \u2192 127.0.0.1",
+      "bytes": 24352,
+      "packets": 51
+    }
+  ],
+  "ports": [
+    [
+      "tcp/2222",
+      358
+    ],
+    [
+      "tcp/8443",
+      199
+    ],
+    [
+      "tcp/8080",
+      179
+    ],
+    [
+      "udp/53531",
+      22
+    ],
+    [
+      "tcp/41976",
+      18
+    ],
+    [
+      "tcp/8000",
+      8
+    ],
+    [
+      "tcp/1234",
+      8
+    ],
+    [
+      "tcp/11434",
+      8
+    ]
+  ],
+  "severity": {
+    "critical": 4,
+    "high": 6,
+    "medium": 4,
+    "low": 1,
+    "info": 0
+  },
+  "alerts": [
+    {
+      "id": 15,
+      "rule": "C2-003",
+      "title": "Large upload to beacon endpoint (possible exfiltration)",
+      "severity": "critical",
+      "src": "127.0.0.1",
+      "dst": "127.0.0.2:8443",
+      "mitre": "T1041",
+      "count": 1,
+      "first_seen": 1797595858.6547322,
+      "last_seen": 1797595858.6547322,
+      "first_seen_utc": "2026-12-18 12:10:58.654Z",
+      "last_seen_utc": "2026-12-18 12:10:58.654Z",
+      "description": "50,985 B sent client->server in one session to an endpoint already flagged for beaconing.",
+      "evidence": [
+        "tcp.stream 88 up to frame 916"
+      ],
+      "detected_wall": 1797595858.7273185
+    },
+    {
+      "id": 10,
+      "rule": "DNS-001",
+      "title": "dnscat2 DNS tunnel signature",
+      "severity": "critical",
+      "src": "127.0.0.1",
+      "dst": "127.0.0.1",
+      "mitre": "T1071.004, T1572",
+      "count": 40,
+      "first_seen": 1797595825.927005,
+      "last_seen": 1797595831.8065026,
+      "first_seen_utc": "2026-12-18 12:10:25.927Z",
+      "last_seen_utc": "2026-12-18 12:10:31.806Z",
+      "description": "Query name starts with the dnscat2 direct-mode label 'dnscat.'.",
+      "evidence": [
+        "frame 704: dnscat.bb7300228a331fdde7032f33a71e1b2e257d80166e348e00fcb17914.ff.exf...",
+        "frame 706: dnscat.bb730023334359b90efed75da5f0ada1d5e6b256f4a6bd0aee7eb39c.ff.exf...",
+        "frame 708: dnscat.bb73002409fc96082d34c2dfc1295d92073b5ea1dc8ef8da95f14dfd.ff.exf...",
+        "frame 710: dnscat.bb730025bbf3f11cb5b43e700273a78d12de55e4a7eab741ed2abf13.ff.exf...",
+        "frame 712: dnscat.bb730026951dcee3a7a4f3aac67ec76a2ce4469cc76df650f134bf25.ff.exf...",
+        "frame 714: dnscat.bb730027265fda17a34611b1533d8a281ff680dc5791b0ce0a11c25b.ff.exf..."
+      ],
+      "detected_wall": 1797595825.9762187
+    },
+    {
+      "id": 9,
+      "rule": "WEB-004",
+      "title": "Data exfiltration after SQL injection",
+      "severity": "critical",
+      "src": "127.0.0.1",
+      "dst": "127.0.0.1:8080",
+      "mitre": "T1048.003",
+      "count": 1,
+      "first_seen": 1797595823.4244525,
+      "last_seen": 1797595823.4244525,
+      "first_seen_utc": "2026-12-18 12:10:23.424Z",
+      "last_seen_utc": "2026-12-18 12:10:23.424Z",
+      "description": "Server returned text/csv (21,215 B) for '/dump/customers.csv' to a client that performed SQL injection.",
+      "evidence": [
+        "frame 631: HTTP 200 text/csv"
+      ],
+      "detected_wall": 1797595823.4826221
+    },
+    {
+      "id": 8,
+      "rule": "WEB-003",
+      "title": "Data staging via SQL INTO OUTFILE",
+      "severity": "critical",
+      "src": "127.0.0.1",
+      "dst": "127.0.0.1:8080",
+      "mitre": "T1074.001",
+      "count": 1,
+      "first_seen": 1797595822.0053992,
+      "last_seen": 1797595822.0053992,
+      "first_seen_utc": "2026-12-18 12:10:22.005Z",
+      "last_seen_utc": "2026-12-18 12:10:22.005Z",
+      "description": "Injected query writes database rows to a file on the server.",
+      "evidence": [
+        "frame 615: /vulnerabilities/sqli/?id=1' UNION SELECT id,email FROM customers INTO OUTFILE '/var/www/html/dump/customers.c"
+      ],
+      "detected_wall": 1797595822.2275481
+    },
+    {
+      "id": 14,
+      "rule": "C2-001",
+      "title": "Periodic C2 beaconing",
+      "severity": "high",
+      "src": "127.0.0.1",
+      "dst": "127.0.0.2:8443",
+      "mitre": "T1071.001, T1571",
+      "count": 3,
+      "first_seen": 1797595854.714305,
+      "last_seen": 1797595858.6502492,
+      "first_seen_utc": "2026-12-18 12:10:54.714Z",
+      "last_seen_utc": "2026-12-18 12:10:58.650Z",
+      "description": "5 connections, median interval 2.08 s, jitter CV 0.07 (threshold 0.35).",
+      "evidence": [
+        "frame 876: connection #5",
+        "frame 891: connection #6",
+        "frame 906: connection #7"
+      ],
+      "detected_wall": 1797595854.7261856
+    },
+    {
+      "id": 12,
+      "rule": "C2-001",
+      "title": "Periodic C2 beaconing",
+      "severity": "high",
+      "src": "127.0.0.1",
+      "dst": "127.0.0.1:8443",
+      "mitre": "T1071.001, T1571",
+      "count": 2,
+      "first_seen": 1797595842.400943,
+      "last_seen": 1797595844.3737757,
+      "first_seen_utc": "2026-12-18 12:10:42.400Z",
+      "last_seen_utc": "2026-12-18 12:10:44.373Z",
+      "description": "5 connections, median interval 2.07 s, jitter CV 0.06 (threshold 0.35).",
+      "evidence": [
+        "frame 778: connection #5",
+        "frame 793: connection #6"
+      ],
+      "detected_wall": 1797595842.4799602
+    },
+    {
+      "id": 1,
+      "rule": "NET-001",
+      "title": "TCP port scan",
+      "severity": "high",
+      "src": "127.0.0.1",
+      "dst": "127.0.0.1",
+      "mitre": "T1046",
+      "count": 57,
+      "first_seen": 1797595807.4143646,
+      "last_seen": 1797595836.1746638,
+      "first_seen_utc": "2026-12-18 12:10:07.414Z",
+      "last_seen_utc": "2026-12-18 12:10:36.174Z",
+      "description": "127.0.0.1 sent SYNs to 15 distinct ports in 30 s.",
+      "evidence": [
+        "frame 588: port 8080",
+        "frame 600: port 8080",
+        "frame 612: port 8080",
+        "frame 624: port 8080",
+        "frame 716: port 8443",
+        "frame 733: port 8443"
+      ],
+      "detected_wall": 1797595807.4764338
+    },
+    {
+      "id": 11,
+      "rule": "DNS-002",
+      "title": "DNS tunnelling (long / high-entropy queries)",
+      "severity": "high",
+      "src": "127.0.0.1",
+      "dst": "127.0.0.1",
+      "mitre": "T1071.004, T1048",
+      "count": 31,
+      "first_seen": 1797595827.2846057,
+      "last_seen": 1797595831.8065026,
+      "first_seen_utc": "2026-12-18 12:10:27.284Z",
+      "last_seen_utc": "2026-12-18 12:10:31.806Z",
+      "description": "10 long or high-entropy queries in 60 s (name 81 chars, entropy 3.79); record types: TXT 4, A 3, CNAME 3, MX 3.",
+      "evidence": [
+        "frame 704: dnscat.bb7300228a331fdde7032f33a71e1b2e257d80166e348e00fcb17914.ff.exf",
+        "frame 706: dnscat.bb730023334359b90efed75da5f0ada1d5e6b256f4a6bd0aee7eb39c.ff.exf",
+        "frame 708: dnscat.bb73002409fc96082d34c2dfc1295d92073b5ea1dc8ef8da95f14dfd.ff.exf",
+        "frame 710: dnscat.bb730025bbf3f11cb5b43e700273a78d12de55e4a7eab741ed2abf13.ff.exf",
+        "frame 712: dnscat.bb730026951dcee3a7a4f3aac67ec76a2ce4469cc76df650f134bf25.ff.exf",
+        "frame 714: dnscat.bb730027265fda17a34611b1533d8a281ff680dc5791b0ce0a11c25b.ff.exf"
+      ],
+      "detected_wall": 1797595827.475678
+    },
+    {
+      "id": 7,
+      "rule": "WEB-001",
+      "title": "SQL injection attempt",
+      "severity": "high",
+      "src": "127.0.0.1",
+      "dst": "127.0.0.1:8080",
+      "mitre": "T1190",
+      "count": 7,
+      "first_seen": 1797595819.5101933,
+      "last_seen": 1797595822.0053992,
+      "first_seen_utc": "2026-12-18 12:10:19.510Z",
+      "last_seen_utc": "2026-12-18 12:10:22.005Z",
+      "description": "Request URI contains SQL injection syntax.",
+      "evidence": [
+        "frame 554: /vulnerabilities/sqli/?id=1' ORDER BY 2-- -&Submit=Submit&x=1",
+        "frame 567: /vulnerabilities/sqli/?id=1' ORDER BY 3-- -&Submit=Submit&x=1",
+        "frame 579: /vulnerabilities/sqli/?id=1' UNION SELECT 1,2-- -&Submit=Submit&x=1",
+        "frame 591: /vulnerabilities/sqli/?id=1' UNION SELECT table_name,2 FROM information_schema.tables-- -&x=1",
+        "frame 603: /vulnerabilities/sqli/?id=1' UNION SELECT user,password FROM users-- -&x=1",
+        "frame 615: /vulnerabilities/sqli/?id=1' UNION SELECT id,email FROM customers INTO OUTFILE '/var/www/html/dump/customers.c"
+      ],
+      "detected_wall": 1797595819.7266233
+    },
+    {
+      "id": 4,
+      "rule": "SSH-002",
+      "title": "SSH brute-force attack",
+      "severity": "high",
+      "src": "127.0.0.1",
+      "dst": "127.0.0.1:2222",
+      "mitre": "T1110.001",
+      "count": 5,
+      "first_seen": 1797595814.7142966,
+      "last_seen": 1797595816.4253345,
+      "first_seen_utc": "2026-12-18 12:10:14.714Z",
+      "last_seen_utc": "2026-12-18 12:10:16.425Z",
+      "description": "10 SSH sessions from 127.0.0.1 within 120 s (threshold 10).",
+      "evidence": [
+        "frame 347: SYN #10",
+        "frame 373: SYN #11",
+        "frame 399: SYN #12",
+        "frame 425: SYN #13",
+        "frame 451: SYN #14"
+      ],
+      "detected_wall": 1797595814.726483
+    },
+    {
+      "id": 13,
+      "rule": "C2-002",
+      "title": "Same TLS SNI served from multiple IPs (infrastructure rotation)",
+      "severity": "medium",
+      "src": "127.0.0.1",
+      "dst": "updates.cdn-lab.test",
+      "mitre": "T1008, T1568",
+      "count": 7,
+      "first_seen": 1797595846.5355427,
+      "last_seen": 1797595858.6518362,
+      "first_seen_utc": "2026-12-18 12:10:46.535Z",
+      "last_seen_utc": "2026-12-18 12:10:58.651Z",
+      "description": "SNI 'updates.cdn-lab.test' contacted on 2 IPs: 127.0.0.1, 127.0.0.2.",
+      "evidence": [
+        "frame 826: SNI updates.cdn-lab.test -> 127.0.0.2",
+        "frame 849: SNI updates.cdn-lab.test -> 127.0.0.2",
+        "frame 864: SNI updates.cdn-lab.test -> 127.0.0.2",
+        "frame 879: SNI updates.cdn-lab.test -> 127.0.0.2",
+        "frame 894: SNI updates.cdn-lab.test -> 127.0.0.2",
+        "frame 909: SNI updates.cdn-lab.test -> 127.0.0.2"
+      ],
+      "detected_wall": 1797595846.7258635
+    },
+    {
+      "id": 6,
+      "rule": "WEB-002",
+      "title": "Attack tool user agent",
+      "severity": "medium",
+      "src": "127.0.0.1",
+      "dst": "127.0.0.1:8080",
+      "mitre": "T1595.002",
+      "count": 9,
+      "first_seen": 1797595818.6786234,
+      "last_seen": 1797595822.0053992,
+      "first_seen_utc": "2026-12-18 12:10:18.678Z",
+      "last_seen_utc": "2026-12-18 12:10:22.005Z",
+      "description": "User-Agent 'sqlmap/1.8.4#stable (https://sqlmap.org)' belongs to an offensive tool.",
+      "evidence": [
+        "frame 554: GET /vulnerabilities/sqli/?id=1' ORDER BY 2-- -&Submit=Submit&x=1",
+        "frame 567: GET /vulnerabilities/sqli/?id=1' ORDER BY 3-- -&Submit=Submit&x=1",
+        "frame 579: GET /vulnerabilities/sqli/?id=1' UNION SELECT 1,2-- -&Submit=Submit&x=1",
+        "frame 591: GET /vulnerabilities/sqli/?id=1' UNION SELECT table_name,2 FROM information_schema.t",
+        "frame 603: GET /vulnerabilities/sqli/?id=1' UNION SELECT user,password FROM users-- -&x=1",
+        "frame 615: GET /vulnerabilities/sqli/?id=1' UNION SELECT id,email FROM customers INTO OUTFILE '"
+      ],
+      "detected_wall": 1797595818.7272396
+    },
+    {
+      "id": 5,
+      "rule": "WEB-005",
+      "title": "Cleartext credentials over HTTP",
+      "severity": "medium",
+      "src": "127.0.0.1",
+      "dst": "127.0.0.1:8080",
+      "mitre": "T1078, T1040",
+      "count": 1,
+      "first_seen": 1797595818.6624773,
+      "last_seen": 1797595818.6624773,
+      "first_seen_utc": "2026-12-18 12:10:18.662Z",
+      "last_seen_utc": "2026-12-18 12:10:18.662Z",
+      "description": "POST with form fields 'username,password,Login' sent unencrypted.",
+      "evidence": [
+        "frame 500: POST /login.php"
+      ],
+      "detected_wall": 1797595818.7264888
+    },
+    {
+      "id": 3,
+      "rule": "SSH-001",
+      "title": "Repeated SSH authentication sessions",
+      "severity": "medium",
+      "src": "127.0.0.1",
+      "dst": "127.0.0.1:2222",
+      "mitre": "T1110.001 (consistent with)",
+      "count": 7,
+      "first_seen": 1797595811.6733904,
+      "last_seen": 1797595814.290173,
+      "first_seen_utc": "2026-12-18 12:10:11.673Z",
+      "last_seen_utc": "2026-12-18 12:10:14.290Z",
+      "description": "3 SSH sessions from 127.0.0.1 within 120 s.",
+      "evidence": [
+        "frame 191: SYN #4",
+        "frame 217: SYN #5",
+        "frame 243: SYN #6",
+        "frame 269: SYN #7",
+        "frame 295: SYN #8",
+        "frame 321: SYN #9"
+      ],
+      "detected_wall": 1797595811.725936
+    },
+    {
+      "id": 2,
+      "rule": "SSH-003",
+      "title": "Scripted SSH client banner",
+      "severity": "low",
+      "src": "127.0.0.1",
+      "dst": "127.0.0.1:2222",
+      "mitre": "T1059 (consistent with)",
+      "count": 13,
+      "first_seen": 1797595811.1866527,
+      "last_seen": 1797595816.4265652,
+      "first_seen_utc": "2026-12-18 12:10:11.186Z",
+      "last_seen_utc": "2026-12-18 12:10:16.426Z",
+      "description": "Client banner 'SSH-2.0-paramiko_5.0.0' is a library, typical of automated tools.",
+      "evidence": [
+        "frame 324: SSH-2.0-paramiko_5.0.0",
+        "frame 350: SSH-2.0-paramiko_5.0.0",
+        "frame 376: SSH-2.0-paramiko_5.0.0",
+        "frame 402: SSH-2.0-paramiko_5.0.0",
+        "frame 428: SSH-2.0-paramiko_5.0.0",
+        "frame 454: SSH-2.0-paramiko_5.0.0"
+      ],
+      "detected_wall": 1797595811.2259932
+    }
+  ],
+  "alert_total": 15,
+  "rules_fired": [
+    "C2-001",
+    "C2-002",
+    "C2-003",
+    "DNS-001",
+    "DNS-002",
+    "NET-001",
+    "SSH-001",
+    "SSH-002",
+    "SSH-003",
+    "WEB-001",
+    "WEB-002",
+    "WEB-003",
+    "WEB-004",
+    "WEB-005"
+  ],
+  "segments": [
+    {
+      "file": "live_00001_20261218120959.pcapng",
+      "sha256": "6723193432a5f4f1c51d3b597752650898ce0445f30a707f656d42b7f61322fb",
+      "size_bytes": 143272,
+      "sealed_utc": "2026-12-18T12:10:30Z",
+      "note": "dumpcap ring-buffer segment"
+    },
+    {
+      "file": "live_00002_20261218121029.pcapng",
+      "sha256": "c82e96689b07c2ad9cb8dafe2a0c593abf22231258bd21da12ecb7e0ab7e4a66",
+      "size_bytes": 180660,
+      "sealed_utc": "2026-12-18T12:11:00Z",
+      "note": "dumpcap ring-buffer segment"
+    },
+    {
+      "file": "live_00003_20261218121059.pcapng",
+      "sha256": "25ad87f7dd28f33e8c214e60a51c352f741cb82715156f7fe78857ffc7f7d46f",
+      "size_bytes": 1292,
+      "sealed_utc": "2026-12-18T12:11:30Z",
+      "note": "dumpcap ring-buffer segment"
+    },
+    {
+      "file": "live_00004_20261218121129.pcapng",
+      "sha256": "f8d8f74ab67d7b436298d45a8a2f5e52530e8e5dff02866b6d2c826f2f361aad",
+      "size_bytes": 1292,
+      "sealed_utc": "2026-12-18T12:12:00Z",
+      "note": "dumpcap ring-buffer segment"
+    },
+    {
+      "file": "live_00005_20261218121159.pcapng",
+      "sha256": "430a3c3cc82481759a1cec424cbba1f0797332f26dfc148f2b4b7acca4c4c2e0",
+      "size_bytes": 488,
+      "sealed_utc": "2026-12-18T12:12:21Z",
+      "note": "dumpcap ring-buffer segment"
+    },
+    {
+      "file": "session_merged.pcap",
+      "sha256": "c13b2d821a683525678615eee90c8e338690ecfc6704e00905044a4880fbaca9",
+      "size_bytes": 308616,
+      "sealed_utc": "2026-12-18T12:12:26Z",
+      "note": "mergecap of 5 segments (classic pcap for Zeek/nfpcapd)"
+    }
+  ],
+  "custody": [
+    {
+      "utc": "2026-12-18T12:09:59Z",
+      "action": "session-start",
+      "item": "20261218T120959Z_live_livedemo",
+      "sha256": "",
+      "size_bytes": 0,
+      "by": "kali",
+      "note": "mode=live source=lo"
+    },
+    {
+      "utc": "2026-12-18T12:09:59Z",
+      "action": "capture-start",
+      "item": "lo",
+      "sha256": "",
+      "size_bytes": 0,
+      "by": "kali",
+      "note": "dumpcap -q -i lo -b duration:30 -w 20261218T120959Z_live_livedemo/evidence/live.pcapng -f not (host 127.0.0.1 and tcp port 5000)"
+    },
+    {
+      "utc": "2026-12-18T12:10:30Z",
+      "action": "seal",
+      "item": "live_00001_20261218120959.pcapng",
+      "sha256": "6723193432a5f4f1c51d3b597752650898ce0445f30a707f656d42b7f61322fb",
+      "size_bytes": 143272,
+      "by": "kali",
+      "note": "dumpcap ring-buffer segment"
+    },
+    {
+      "utc": "2026-12-18T12:11:00Z",
+      "action": "seal",
+      "item": "live_00002_20261218121029.pcapng",
+      "sha256": "c82e96689b07c2ad9cb8dafe2a0c593abf22231258bd21da12ecb7e0ab7e4a66",
+      "size_bytes": 180660,
+      "by": "kali",
+      "note": "dumpcap ring-buffer segment"
+    },
+    {
+      "utc": "2026-12-18T12:11:30Z",
+      "action": "seal",
+      "item": "live_00003_20261218121059.pcapng",
+      "sha256": "25ad87f7dd28f33e8c214e60a51c352f741cb82715156f7fe78857ffc7f7d46f",
+      "size_bytes": 1292,
+      "by": "kali",
+      "note": "dumpcap ring-buffer segment"
+    },
+    {
+      "utc": "2026-12-18T12:12:00Z",
+      "action": "seal",
+      "item": "live_00004_20261218121129.pcapng",
+      "sha256": "f8d8f74ab67d7b436298d45a8a2f5e52530e8e5dff02866b6d2c826f2f361aad",
+      "size_bytes": 1292,
+      "by": "kali",
+      "note": "dumpcap ring-buffer segment"
+    },
+    {
+      "utc": "2026-12-18T12:12:21Z",
+      "action": "seal",
+      "item": "live_00005_20261218121159.pcapng",
+      "sha256": "430a3c3cc82481759a1cec424cbba1f0797332f26dfc148f2b4b7acca4c4c2e0",
+      "size_bytes": 488,
+      "by": "kali",
+      "note": "dumpcap ring-buffer segment"
+    },
+    {
+      "utc": "2026-12-18T12:12:26Z",
+      "action": "seal",
+      "item": "session_merged.pcap",
+      "sha256": "c13b2d821a683525678615eee90c8e338690ecfc6704e00905044a4880fbaca9",
+      "size_bytes": 308616,
+      "by": "kali",
+      "note": "mergecap of 5 segments (classic pcap for Zeek/nfpcapd)"
+    },
+    {
+      "utc": "2026-12-18T12:12:26Z",
+      "action": "capture-stop",
+      "item": "lo",
+      "sha256": "",
+      "size_bytes": 0,
+      "by": "kali",
+      "note": "946 packets analysed"
+    },
+    {
+      "utc": "2026-12-18T12:12:26Z",
+      "action": "session-stop",
+      "item": "20261218T120959Z_live_livedemo",
+      "sha256": "",
+      "size_bytes": 0,
+      "by": "kali",
+      "note": "15 alerts"
+    }
+  ],
+  "finished": true
+}

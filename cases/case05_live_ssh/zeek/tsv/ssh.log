@@ -1,0 +1,22 @@
+#separator \x09
+#set_separator	,
+#empty_field	(empty)
+#unset_field	-
+#path	ssh
+#open	2026-12-18-14-45-02
+#fields	ts	uid	id.orig_h	id.orig_p	id.resp_h	id.resp_p	version	auth_success	auth_attempts	direction	client	server	cipher_alg	mac_alg	compression_alg	kex_alg	host_key_alg	host_key_fingerprint	remote_location.country_code	remote_location.region	remote_location.city	remote_location.latitude	remote_location.longitude
+#types	time	string	addr	port	addr	port	count	bool	count	enum	string	string	string	string	string	string	string	string	string	string	string	double	double
+1797604813.159106	CZ7WTh22QXp9qqGJj	127.0.0.1	49536	127.0.0.1	2222	2	T	1	-	SSH-2.0-paramiko_5.0.0	SSH-2.0-OpenSSH_10.6p2 Debian-1	aes128-ctr	hmac-sha2-256	none	curve25519-sha256@libssh.org	ssh-ed25519	SHA256:ha6vT2comxr9H7qOWA9UnQdWdbHDwSTs	-	-	-	-	-
+1797604808.337851	CTW9ykRts4HhdKfqa	127.0.0.1	49400	127.0.0.1	2222	2	-	0	-	SSH-2.0-paramiko_5.0.0	SSH-2.0-OpenSSH_10.6p2 Debian-1	aes128-ctr	hmac-sha2-256	none	curve25519-sha256@libssh.org	ssh-ed25519	SHA256:ha6vT2comxr9H7qOWA9UnQdWdbHDwSTs	-	-	-	-	-
+1797604808.724394	CiXtAV20PfSwOuMRW6	127.0.0.1	49410	127.0.0.1	2222	2	-	0	-	SSH-2.0-paramiko_5.0.0	SSH-2.0-OpenSSH_10.6p2 Debian-1	aes128-ctr	hmac-sha2-256	none	curve25519-sha256@libssh.org	ssh-ed25519	SHA256:ha6vT2comxr9H7qOWA9UnQdWdbHDwSTs	-	-	-	-	-
+1797604809.147730	CfoqdU21BSvjcI535b	127.0.0.1	49422	127.0.0.1	2222	2	-	0	-	SSH-2.0-paramiko_5.0.0	SSH-2.0-OpenSSH_10.6p2 Debian-1	aes128-ctr	hmac-sha2-256	none	curve25519-sha256@libssh.org	ssh-ed25519	SHA256:ha6vT2comxr9H7qOWA9UnQdWdbHDwSTs	-	-	-	-	-
+1797604809.537050	CHr5134EadIM5bBc8j	127.0.0.1	49438	127.0.0.1	2222	2	-	0	-	SSH-2.0-paramiko_5.0.0	SSH-2.0-OpenSSH_10.6p2 Debian-1	aes128-ctr	hmac-sha2-256	none	curve25519-sha256@libssh.org	ssh-ed25519	SHA256:ha6vT2comxr9H7qOWA9UnQdWdbHDwSTs	-	-	-	-	-
+1797604809.928203	CxQqMy4Ocv1qgtwEO4	127.0.0.1	49450	127.0.0.1	2222	2	-	0	-	SSH-2.0-paramiko_5.0.0	SSH-2.0-OpenSSH_10.6p2 Debian-1	aes128-ctr	hmac-sha2-256	none	curve25519-sha256@libssh.org	ssh-ed25519	SHA256:ha6vT2comxr9H7qOWA9UnQdWdbHDwSTs	-	-	-	-	-
+1797604810.319770	CihNnh19LGuBhcnCq	127.0.0.1	49460	127.0.0.1	2222	2	-	0	-	SSH-2.0-paramiko_5.0.0	SSH-2.0-OpenSSH_10.6p2 Debian-1	aes128-ctr	hmac-sha2-256	none	curve25519-sha256@libssh.org	ssh-ed25519	SHA256:ha6vT2comxr9H7qOWA9UnQdWdbHDwSTs	-	-	-	-	-
+1797604810.743780	CDVV1c3SFDzb9Y1E73	127.0.0.1	49472	127.0.0.1	2222	2	-	0	-	SSH-2.0-paramiko_5.0.0	SSH-2.0-OpenSSH_10.6p2 Debian-1	aes128-ctr	hmac-sha2-256	none	curve25519-sha256@libssh.org	ssh-ed25519	SHA256:ha6vT2comxr9H7qOWA9UnQdWdbHDwSTs	-	-	-	-	-
+1797604811.167683	Cdhvc14ti3KOmKhv9e	127.0.0.1	49488	127.0.0.1	2222	2	-	0	-	SSH-2.0-paramiko_5.0.0	SSH-2.0-OpenSSH_10.6p2 Debian-1	aes128-ctr	hmac-sha2-256	none	curve25519-sha256@libssh.org	ssh-ed25519	SHA256:ha6vT2comxr9H7qOWA9UnQdWdbHDwSTs	-	-	-	-	-
+1797604811.563499	Cypg1A2IErTTTZKwA3	127.0.0.1	49492	127.0.0.1	2222	2	-	0	-	SSH-2.0-paramiko_5.0.0	SSH-2.0-OpenSSH_10.6p2 Debian-1	aes128-ctr	hmac-sha2-256	none	curve25519-sha256@libssh.org	ssh-ed25519	SHA256:ha6vT2comxr9H7qOWA9UnQdWdbHDwSTs	-	-	-	-	-
+1797604811.954907	CZksqh1D2O4TgzUqmg	127.0.0.1	49504	127.0.0.1	2222	2	-	0	-	SSH-2.0-paramiko_5.0.0	SSH-2.0-OpenSSH_10.6p2 Debian-1	aes128-ctr	hmac-sha2-256	none	curve25519-sha256@libssh.org	ssh-ed25519	SHA256:ha6vT2comxr9H7qOWA9UnQdWdbHDwSTs	-	-	-	-	-
+1797604812.344960	CdaLNVCVofu78QYk4	127.0.0.1	49518	127.0.0.1	2222	2	-	0	-	SSH-2.0-paramiko_5.0.0	SSH-2.0-OpenSSH_10.6p2 Debian-1	aes128-ctr	hmac-sha2-256	none	curve25519-sha256@libssh.org	ssh-ed25519	SHA256:ha6vT2comxr9H7qOWA9UnQdWdbHDwSTs	-	-	-	-	-
+1797604812.765096	CsjPWx1A3PkikyXL33	127.0.0.1	49528	127.0.0.1	2222	2	-	0	-	SSH-2.0-paramiko_5.0.0	SSH-2.0-OpenSSH_10.6p2 Debian-1	aes128-ctr	hmac-sha2-256	none	curve25519-sha256@libssh.org	ssh-ed25519	SHA256:ha6vT2comxr9H7qOWA9UnQdWdbHDwSTs	-	-	-	-	-
+#close	2026-12-18-14-45-02

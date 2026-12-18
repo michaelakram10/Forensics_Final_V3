@@ -1,0 +1,22 @@
+#separator \x09
+#set_separator	,
+#empty_field	(empty)
+#unset_field	-
+#path	ssl
+#open	2026-12-18-14-45-02
+#fields	ts	uid	id.orig_h	id.orig_p	id.resp_h	id.resp_p	version	cipher	curve	server_name	resumed	last_alert	next_protocol	established	ssl_history	cert_chain_fps	client_cert_chain_fps	sni_matches_cert	validation_status
+#types	time	string	addr	port	addr	port	string	string	string	string	bool	string	string	bool	string	vector[string]	vector[string]	bool	string
+1797604836.638466	CaYs0i4RmTMu1CVmGg	127.0.0.1	37270	127.0.0.1	8443	TLSv13	TLS_AES_256_GCM_SHA384	X25519MLKEM768	updates.cdn-lab.test	F	-	-	T	CsiI	-	-	-	-
+1797604838.530319	CvFfey1AKnrmiNZRVh	127.0.0.1	37272	127.0.0.1	8443	TLSv13	TLS_AES_256_GCM_SHA384	X25519MLKEM768	updates.cdn-lab.test	F	-	-	T	CsiI	-	-	-	-
+1797604840.392217	CCmEjA4gd29ma6xxsk	127.0.0.1	37274	127.0.0.1	8443	TLSv13	TLS_AES_256_GCM_SHA384	X25519MLKEM768	updates.cdn-lab.test	F	-	-	T	CsiI	-	-	-	-
+1797604842.261984	CeV1fD1tCDUgVKIX3b	127.0.0.1	37276	127.0.0.1	8443	TLSv13	TLS_AES_256_GCM_SHA384	X25519MLKEM768	updates.cdn-lab.test	F	-	-	T	CsiI	-	-	-	-
+1797604844.111301	CJMqRx4zu77ZfuJnj4	127.0.0.1	37284	127.0.0.1	8443	TLSv13	TLS_AES_256_GCM_SHA384	X25519MLKEM768	updates.cdn-lab.test	F	-	-	T	CsiI	-	-	-	-
+1797604846.048705	C1dZdsJxVdkMwDV8c	127.0.0.1	37852	127.0.0.1	8443	TLSv13	TLS_AES_256_GCM_SHA384	X25519MLKEM768	updates.cdn-lab.test	F	-	-	T	CsiI	-	-	-	-
+1797604848.158236	CUohe13JgskZiyVKdb	127.0.0.1	49674	127.0.0.2	8443	TLSv13	TLS_AES_256_GCM_SHA384	X25519MLKEM768	updates.cdn-lab.test	F	-	-	T	CsiI	-	-	-	-
+1797604850.142886	Cd83w8zuMlf9jlSah	127.0.0.1	49676	127.0.0.2	8443	TLSv13	TLS_AES_256_GCM_SHA384	X25519MLKEM768	updates.cdn-lab.test	F	-	-	T	CsiI	-	-	-	-
+1797604852.160679	C9BdW413UknGD5NgTe	127.0.0.1	49692	127.0.0.2	8443	TLSv13	TLS_AES_256_GCM_SHA384	X25519MLKEM768	updates.cdn-lab.test	F	-	-	T	CsiI	-	-	-	-
+1797604854.193303	CRlAq94kEkjbzobmOd	127.0.0.1	49706	127.0.0.2	8443	TLSv13	TLS_AES_256_GCM_SHA384	X25519MLKEM768	updates.cdn-lab.test	F	-	-	T	CsiI	-	-	-	-
+1797604856.035064	C9JXsb12rZRsoQ27g3	127.0.0.1	60418	127.0.0.2	8443	TLSv13	TLS_AES_256_GCM_SHA384	X25519MLKEM768	updates.cdn-lab.test	F	-	-	T	CsiI	-	-	-	-
+1797604857.910988	CPnAAs26AjEsA1H9n1	127.0.0.1	60430	127.0.0.2	8443	TLSv13	TLS_AES_256_GCM_SHA384	X25519MLKEM768	updates.cdn-lab.test	F	-	-	T	CsiI	-	-	-	-
+1797604860.111474	CsK1S4N4QNx1fWVN1	127.0.0.1	60440	127.0.0.2	8443	TLSv13	TLS_AES_256_GCM_SHA384	X25519MLKEM768	updates.cdn-lab.test	F	-	-	T	CsiI	-	-	-	-
+#close	2026-12-18-14-45-02

@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project 09 — Network Forensics Console</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface-1: #191919; --surface-2: #222222; --surface-3: #2a2a2a;
+    --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10);
+    --text-primary: #efefef; --text-secondary: #9c9c9c;
+    --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b; --s7: #9887ef; --other: #7a7a7a;
+    --critical: #dc3c3d; --serious: #f18a59; --warning: #fbb315; --good: #0aac23; --low: #338ced;
+    --r-certain: #84b9f3; --r-likely: #257de0; --r-inferred: #1757ac;
+    --mono: ui-monospace, "JetBrains Mono", "Fira Code", Menlo, Consolas, monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Inter, Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--text-primary); font: 14px/1.45 var(--sans); }
+  button, input, select { font: inherit; color: inherit; }
+  header { display: flex; align-items: center; gap: 18px; padding: 12px 22px; border-bottom: 1px solid var(--grid);
+           background: var(--surface-1); position: sticky; top: 0; z-index: 20; flex-wrap: wrap; }
+  header h1 { font-size: 16.5px; margin: 0; font-weight: 650; }
+  header .sub { color: var(--text-secondary); font-size: 12px; }
+  .modes { display: flex; background: var(--surface-2); border-radius: 9px; padding: 3px; gap: 2px; }
+  .modes button { border: 0; background: none; padding: 7px 16px; border-radius: 7px; cursor: pointer; color: var(--text-secondary);
+                  font-weight: 600; font-size: 13px; display: flex; align-items: center; gap: 7px; }
+  .modes button.on { background: var(--surface-1); color: var(--text-primary); box-shadow: 0 0 0 1px var(--border); }
+  .modes button .n { font-size: 10.5px; padding: 0 6px; border-radius: 9px; background: var(--surface-3); color: var(--text-secondary); }
+  .spacer { flex: 1; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px;
+          background: var(--surface-2); font-size: 12px; color: var(--text-secondary); white-space: nowrap; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text-secondary); display: inline-block; }
+  .dot.ok { background: var(--good); } .dot.bad { background: var(--critical); } .dot.warn { background: var(--warning); }
+  .dot.live { background: var(--good); animation: pulse 1.4s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1 } 50% { opacity: .25 } }
+  main { padding: 18px 22px 60px; max-width: 1680px; margin: 0 auto; }
+  .view { display: none; } .view.on { display: block; }
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(12, 1fr); margin-bottom: 16px; }
+  .card { background: var(--surface-1); border: 1px solid #262626; border-radius: 10px; padding: 14px 16px; min-width: 0; }
+  .card h2 { margin: 0 0 10px; font-size: 11.5px; text-transform: uppercase; letter-spacing: .8px; color: var(--text-secondary);
+             font-weight: 650; display: flex; align-items: center; gap: 8px; }
+  .card h2 .hint { text-transform: none; letter-spacing: 0; font-weight: 400; margin-left: auto; font-size: 11.5px; }
+  .s12 { grid-column: span 12; } .s8 { grid-column: span 8; } .s7 { grid-column: span 7; } .s6 { grid-column: span 6; }
+  .s5 { grid-column: span 5; } .s4 { grid-column: span 4; } .s3 { grid-column: span 3; }
+  @media (max-width: 1150px) { .s8,.s7,.s6,.s5,.s4,.s3 { grid-column: span 12; } }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .kpi { background: var(--surface-1); border: 1px solid #262626; border-radius: 10px; padding: 12px 14px; }
+  .kpi .v { font-size: 24px; font-weight: 650; margin-top: 2px; white-space: nowrap; }
+  .kpi .l { color: var(--text-secondary); font-size: 12px; }
+  .kpi .x { color: var(--text-secondary); font-size: 11.5px; margin-top: 2px; }
+  .sev { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 650; padding: 1px 7px;
+         border-radius: 4px; letter-spacing: .3px; white-space: nowrap; text-transform: uppercase; }
+  .sev.critical { background: var(--critical); color: #fff; } .sev.critical::before { content: "⬣"; }
+  .sev.high { background: var(--serious); color: #0b0b0b; } .sev.high::before { content: "▲"; }
+  .sev.medium { background: var(--warning); color: #0b0b0b; } .sev.medium::before { content: "◆"; }
+  .sev.low { background: var(--low); color: #fff; } .sev.low::before { content: "●"; }
+  .sev.info { background: #555; color: #fff; } .sev.info::before { content: "○"; }
+  .sev-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+  .verdict { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 650; padding: 2px 8px; border-radius: 5px; white-space: nowrap; }
+  .verdict.Detected { background: var(--serious); color: #0b0b0b; } .verdict.Detected::before { content: "▲"; font-size: 9px; }
+  .verdict.Indicators { background: var(--warning); color: #0b0b0b; } .verdict.Indicators::before { content: "◆"; font-size: 9px; }
+  .verdict.Not { background: var(--surface-3); color: var(--text-secondary); } .verdict.Not::before { content: "○"; font-size: 9px; }
+  .rating { font-size: 11px; font-weight: 650; padding: 1px 7px; border-radius: 4px; white-space: nowrap; }
+  .rating.Certain { background: var(--r-certain); color: #0b0b0b; } .rating.Likely { background: var(--r-likely); color: #fff; }
+  .rating.Inferred { background: var(--r-inferred); color: #fff; }
+  .tag { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 4px; background: var(--surface-3); color: var(--text-secondary); white-space: nowrap; }
+  .tag.real { color: #9be3a4; } .tag.synthetic { color: #f6c97a; }
+  .chip { display: inline-block; font-family: var(--mono); font-size: 11px; padding: 1px 6px; border-radius: 4px; background: var(--surface-3); margin: 1px 2px 1px 0; }
+  .chip.on { outline: 1px solid var(--serious); color: #fff; }
+  .btn { border: 1px solid var(--grid); background: var(--surface-2); padding: 6px 13px; border-radius: 7px; cursor: pointer; font-size: 12.5px;
+         text-decoration: none; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .btn:hover { border-color: var(--s1); } .btn:disabled { opacity: .45; cursor: not-allowed; border-color: var(--grid); }
+  .btn.primary { background: var(--s1); border-color: var(--s1); color: #fff; font-weight: 600; }
+  .btn.danger { background: var(--critical); border-color: var(--critical); color: #fff; font-weight: 600; }
+  .btn.sm { padding: 3px 9px; font-size: 11.5px; }
+  input[type=text], input[type=number], select { background: var(--surface-2); border: 1px solid var(--grid); border-radius: 7px; padding: 6px 9px; min-width: 0; }
+  input:focus, select:focus { outline: 1px solid var(--s1); }
+  label.f { display: flex; flex-direction: column; gap: 4px; font-size: 11.5px; color: var(--text-secondary); }
+  .row { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; }
+  .muted { color: var(--text-secondary); } .mono { font-family: var(--mono); font-size: 12px; } .small { font-size: 12px; }
+  .nowrap { white-space: nowrap; } .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .break { word-break: break-all; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th { text-align: left; color: var(--text-secondary); font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: .5px;
+       padding: 6px 8px; border-bottom: 1px solid var(--grid); position: sticky; top: 0; background: var(--surface-1); }
+  td { padding: 7px 8px; border-bottom: 1px solid #242424; vertical-align: top; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .scroll { max-height: 440px; overflow: auto; }
+  .scroll.tall { max-height: 640px; }
+  tr.click { cursor: pointer; } tr.click:hover td { background: #1f1f1f; }
+  tr.new td { animation: flash 2.5s ease-out; } @keyframes flash { 0% { background: #3a2a10; } 100% { background: transparent; } }
+  tr.detail td { background: #151515; }
+  .detail ul { margin: 6px 0 0 18px; padding: 0; } .detail li { font-family: var(--mono); font-size: 11.5px; color: #cfcfcf; margin: 2px 0; word-break: break-all; }
+  .empty { color: var(--text-secondary); padding: 22px 0; text-align: center; font-size: 13px; }
+  .bar-row { display: grid; grid-template-columns: minmax(70px, 34%) 1fr 70px; align-items: center; gap: 10px; margin: 6px 0; font-size: 12.5px; }
+  .bar-row .lbl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bar-track { height: 10px; background: var(--surface-2); border-radius: 0 4px 4px 0; overflow: hidden; }
+  .bar { height: 100%; border-radius: 0 4px 4px 0; transition: width .4s; }
+  .chart-wrap { position: relative; }
+  .chart-wrap svg { display: block; width: 100%; overflow: visible; }
+  .tip { position: absolute; pointer-events: none; background: #000; border: 1px solid var(--grid); padding: 6px 9px; border-radius: 6px;
+         font-size: 12px; white-space: nowrap; display: none; z-index: 5; font-variant-numeric: tabular-nums; box-shadow: 0 4px 14px rgba(0,0,0,.5); }
+  .tip .sw { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--text-secondary); margin-bottom: 6px; }
+  .legend .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+  .legend .ln { display: inline-block; width: 14px; height: 2px; margin-right: 5px; vertical-align: 3px; }
+  .tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--grid); margin: 4px 0 16px; flex-wrap: wrap; }
+  .tabs button { border: 0; background: none; padding: 9px 14px; cursor: pointer; color: var(--text-secondary); font-weight: 600; font-size: 13px;
+                 border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  .tabs button.on { color: var(--text-primary); border-bottom-color: var(--s1); }
+  .tabs button .n { font-size: 11px; color: var(--text-secondary); margin-left: 4px; font-weight: 500; }
+  .tabpanel { display: none; } .tabpanel.on { display: block; }
+  .case-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 16px; }
+  @media (max-width: 1150px) { .case-cards { grid-template-columns: repeat(2, 1fr); } }
+  .ccard { background: var(--surface-1); border: 1px solid #262626; border-radius: 10px; padding: 13px 15px; cursor: pointer; position: relative; }
+  .ccard:hover { border-color: #3a3a3a; } .ccard.sel { border-color: var(--s1); box-shadow: 0 0 0 1px var(--s1); }
+  .ccard .t { font-weight: 650; font-size: 14px; margin: 3px 0 6px; }
+  .ccard .id { font-family: var(--mono); font-size: 11.5px; color: var(--text-secondary); }
+  .ccard .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin: 10px 0 8px; }
+  .ccard .stats b { display: block; font-size: 16px; } .ccard .stats span { font-size: 11px; color: var(--text-secondary); }
+  .ccard.live-off { opacity: .55; cursor: default; }
+  .ccard.live-on { border-color: var(--serious); box-shadow: 0 0 0 1px var(--serious); }
+  .score { height: 6px; background: var(--surface-3); border-radius: 0 3px 3px 0; overflow: hidden; margin: 8px 0 6px; }
+  .score > div { height: 100%; background: var(--serious); border-radius: 0 3px 3px 0; transition: width .5s; }
+  .matrix td, .matrix th { text-align: center; } .matrix td:first-child, .matrix th:first-child { text-align: left; }
+  .toolbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+  .toolbar h3 { margin: 0 10px 0 0; font-size: 18px; }
+  .drop { border: 2px dashed #3a3a3a; border-radius: 12px; padding: 34px 20px; text-align: center; cursor: pointer; transition: .2s; }
+  .drop:hover, .drop.over { border-color: var(--s1); background: #13202f; }
+  .drop .big { font-size: 16px; font-weight: 650; margin-bottom: 4px; }
+  .progress { height: 8px; background: var(--surface-3); border-radius: 4px; overflow: hidden; margin: 8px 0 4px; }
+  .progress > div { height: 100%; background: var(--s1); width: 0; transition: width .3s; }
+  .progress.indet > div { width: 35% !important; animation: indet 1.2s infinite linear; }
+  @keyframes indet { from { margin-left: -35%; } to { margin-left: 100%; } }
+  .feed { font-family: var(--mono); font-size: 11.5px; max-height: 330px; overflow: auto; }
+  .feed div { padding: 3px 0; border-bottom: 1px solid #222; display: grid; grid-template-columns: 64px 44px 1fr; gap: 8px; }
+  .feed .k { font-weight: 700; } .console { background: #0e0e0e; border-radius: 8px; padding: 8px 10px; font-family: var(--mono); font-size: 11.5px;
+          max-height: 330px; overflow: auto; white-space: pre-wrap; color: #cfcfcf; }
+  .files { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; }
+  .file { background: var(--surface-2); border-radius: 8px; padding: 9px 11px; display: flex; align-items: center; gap: 8px; font-size: 12.5px; }
+  .file .nm { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--mono); font-size: 12px; }
+  .note { background: #13202f; border: 1px solid #1d3b5e; border-radius: 8px; padding: 9px 12px; font-size: 12.5px; margin-bottom: 14px; }
+  .note.err { background: #2a1414; border-color: #5e1d1d; }
+  .modal { position: fixed; inset: 0; background: rgba(0,0,0,.7); display: none; z-index: 50; padding: 3vh 3vw; }
+  .modal.on { display: flex; flex-direction: column; }
+  .modal .bar { display: flex; align-items: center; gap: 10px; background: var(--surface-2); padding: 10px 14px; border-radius: 10px 10px 0 0; }
+  .modal iframe { flex: 1; border: 0; background: #191919; border-radius: 0 0 10px 10px; width: 100%; }
+  .seg { display: inline-flex; background: var(--surface-2); border-radius: 7px; padding: 2px; }
+  .seg button { border: 0; background: none; padding: 5px 12px; border-radius: 5px; cursor: pointer; color: var(--text-secondary); font-size: 12.5px; font-weight: 600; }
+  .seg button.on { background: var(--surface-1); color: var(--text-primary); box-shadow: 0 0 0 1px var(--border); }
+  .checks { display: flex; gap: 10px; flex-wrap: wrap; font-size: 12.5px; }
+  .checks label { display: flex; gap: 5px; align-items: center; background: var(--surface-2); padding: 4px 9px; border-radius: 6px; cursor: pointer; }
+  img.viz { max-width: 100%; border-radius: 8px; background: #fff; }
+  .kv { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; font-size: 12.5px; }
+  .kv dt { color: var(--text-secondary); } .kv dd { margin: 0; word-break: break-all; }
+  .filter { margin-bottom: 8px; width: 100%; max-width: 360px; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Network Forensics Console</h1>
+    <div class="sub">Project 09 · Network Session Reconstruction</div>
+  </div>
+  <nav class="modes" id="modes">
+    <button data-mode="cases" class="on">Case Library <span class="n">4</span></button>
+    <button data-mode="realtime">Real-Time <span class="dot" id="rtDot"></span></button>
+    <button data-mode="pcap">PCAP Analysis <span class="n" id="jobCount">0</span></button>
+  </nav>
+  <div class="spacer"></div>
+  <span id="toolPills"></span>
+  <span class="pill" id="clock">—</span>
+</header>
+
+<main>
+  <!-- ============================================================ CASE LIBRARY -->
+  <section class="view on" id="view-cases">
+    <div id="casesNote"></div>
+    <div class="case-cards" id="caseCards"></div>
+    <div class="grid">
+      <div class="card s6">
+        <h2>Cross-case detection matrix <span class="hint">evidence file × case type</span></h2>
+        <div id="matrix"></div>
+      </div>
+      <div class="card s3">
+        <h2>Findings by confidence</h2>
+        <div id="ratingsChart"></div>
+      </div>
+      <div class="card s3">
+        <h2>Reports &amp; documents</h2>
+        <div class="row" style="margin-bottom:10px">
+          <button class="btn" id="btnCasesReport">Overview report</button>
+          <button class="btn" id="btnRegen" title="Re-analyse the 4 sealed pcaps and rewrite output/cases/">Regenerate reports</button>
+        </div>
+        <select id="docSelect" style="width:100%"><option value="">Project documents…</option></select>
+      </div>
+    </div>
+    <div class="toolbar"><h3 id="caseTitle">—</h3><span id="caseTags"></span></div>
+    <div id="caseAnalysis"></div>
+  </section>
+
+  <!-- ============================================================ REAL-TIME -->
+  <section class="view" id="view-realtime">
+    <div class="card" style="margin-bottom:16px">
+      <h2>Session control <span class="hint" id="rtSessionName"></span></h2>
+      <div class="row" style="margin-bottom:12px">
+        <div class="seg" id="rtKind"><button data-k="live" class="on">Live capture</button><button data-k="replay">Replay a pcap</button></div>
+        <span class="pill" id="rtStatus"><span class="dot"></span><span>idle</span></span>
+      </div>
+      <div class="row" id="rtLiveOpts">
+        <label class="f">Interface<select id="rtIface"></select></label>
+        <label class="f">BPF filter (optional)<input type="text" id="rtFilter" placeholder="e.g. not port 22" size="22"></label>
+        <label class="f">Stop after (s, 0 = manual)<input type="number" id="rtDuration" value="0" min="0" style="width:120px"></label>
+        <label class="f">Evidence segment (s)<input type="number" id="rtSegment" value="30" min="5" style="width:110px"></label>
+      </div>
+      <div class="row" id="rtReplayOpts" style="display:none">
+        <label class="f">Source pcap<select id="rtSource" style="min-width:320px"></select></label>
+        <label class="f">Speed (× packet time)<input type="number" id="rtSpeed" value="20" min="0.1" step="any" style="width:110px"></label>
+        <label class="f">Max idle gap (s)<input type="number" id="rtGap" value="1.5" min="0" step="any" style="width:100px"></label>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <label class="checks"><label><input type="checkbox" id="rtZeek" checked> Zeek cross-check in final report</label></label>
+        <div class="spacer"></div>
+        <button class="btn primary" id="rtStart">Start</button>
+        <button class="btn danger" id="rtStop" disabled>Stop &amp; write reports</button>
+      </div>
+      <div id="rtMsg"></div>
+    </div>
+
+    <div class="kpis" id="rtKpis"></div>
+    <div class="case-cards" id="rtCases"></div>
+    <div class="grid">
+      <div class="card s8"><h2>Packets per second <span class="hint">last 90 s, wall clock</span></h2><div class="chart-wrap" id="rtRate"></div></div>
+      <div class="card s4"><h2>Protocols</h2><div id="rtProto"></div></div>
+      <div class="card s8"><h2>Alerts <span class="hint">click a row for evidence</span></h2><div class="scroll" id="rtAlerts"></div></div>
+      <div class="card s4">
+        <h2>Attack simulator <span class="hint">loopback only</span></h2>
+        <div class="checks" id="simChecks" style="margin-bottom:10px"></div>
+        <div class="row" style="margin-bottom:10px"><button class="btn" id="simRun">Run simulator</button><span class="small muted" id="simState">idle</span></div>
+        <div class="console" id="simLog">The simulator starts throw-away SSH/HTTP/DNS/TLS services on 127.0.0.1 and replays the four case attacks plus a port scan. Start a live capture on lo first.</div>
+      </div>
+      <div class="card s6"><h2>Live event feed</h2><div class="feed" id="rtFeed"></div></div>
+      <div class="card s6"><h2>Top talkers</h2><div id="rtTalkers"></div></div>
+      <div class="card s12"><h2>Sealed evidence &amp; chain of custody</h2><div id="rtEvidence"></div></div>
+    </div>
+    <div class="card" id="rtPostCard" style="margin-bottom:16px;display:none"><h2>Session reports</h2><div id="rtPost"></div></div>
+    <div id="rtAnalysis"></div>
+    <div class="card"><h2>Previous sessions <span class="hint">output/realtime/</span></h2><div id="rtHistory"></div></div>
+  </section>
+
+  <!-- ============================================================ PCAP -->
+  <section class="view" id="view-pcap">
+    <div class="grid">
+      <div class="card s7">
+        <h2>Analyse a capture</h2>
+        <div class="drop" id="drop">
+          <div class="big">Drop a .pcap / .pcapng here or click to choose</div>
+          <div class="muted small">The file is hashed and sealed read-only on arrival, analysed against the four case types, and a full report bundle is generated.</div>
+          <input type="file" id="fileInput" accept=".pcap,.pcapng,.cap" hidden>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <label class="f" style="flex:1">Provenance / acquisition note (optional)<input type="text" id="upProv" placeholder="e.g. tcpdump on eth0 of web01, 2026-12-18 10:00Z"></label>
+          <label class="checks"><label><input type="checkbox" id="upZeek" checked> Zeek cross-check</label></label>
+        </div>
+        <div id="upProgress" style="display:none;margin-top:12px">
+          <div class="small" id="upStage">Uploading…</div>
+          <div class="progress" id="upBar"><div></div></div>
+        </div>
+        <div id="upMsg"></div>
+      </div>
+      <div class="card s5">
+        <h2>Analyses <span class="hint">output/pcap/</span></h2>
+        <div class="scroll" id="jobList"></div>
+      </div>
+    </div>
+    <div class="toolbar" id="jobToolbar" style="display:none"><h3 id="jobTitle"></h3><span id="jobTags"></span><div class="spacer"></div>
+      <button class="btn" id="jobReplay">Replay in Real-Time view</button></div>
+    <div id="jobAnalysis"></div>
+  </section>
+</main>
+
+<div class="modal" id="modal">
+  <div class="bar"><b id="modalTitle" class="mono"></b><div class="spacer"></div>
+    <a class="btn sm" id="modalDl" href="#">Download</a><button class="btn sm" id="modalClose">Close ✕</button></div>
+  <iframe id="modalFrame" sandbox title="document viewer"></iframe>
+</div>
+
+<script>
+"use strict";
+// ================================================================== utilities
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const fmtN = n => (n ?? 0).toLocaleString("en-US");
+function fmtB(n) { n = n || 0; const u = ["B", "KB", "MB", "GB"]; let i = 0; while (n >= 1024 && i < 3) { n /= 1024; i++; } return (i ? n.toFixed(1) : n) + " " + u[i]; }
+function fmtDur(s) { s = +s || 0; if (s < 60) return s.toFixed(s < 10 ? 1 : 0) + " s"; if (s < 3600) return Math.floor(s / 60) + "m " + Math.round(s % 60) + "s"; return Math.floor(s / 3600) + "h " + Math.round(s % 3600 / 60) + "m"; }
+const pad = n => String(n).padStart(2, "0");
+function hms(ts) { const d = new Date(ts * 1000); return `${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}:${pad(d.getUTCSeconds())}`; }
+function fmtRel(s, span) { return span > 600 ? fmtDur(s) : (span > 30 ? s.toFixed(0) + " s" : s.toFixed(1) + " s"); }
+async function api(path, opts = {}) {
+  const o = Object.assign({}, opts);
+  o.headers = Object.assign({"X-Forensics": "1"}, opts.headers || {});
+  if (o.json !== undefined) { o.method = o.method || "POST"; o.body = JSON.stringify(o.json); o.headers["Content-Type"] = "application/json"; delete o.json; }
+  const r = await fetch(path, o);
+  const t = await r.text(); let d; try { d = JSON.parse(t); } catch { d = {error: t.slice(0, 200)}; }
+  if (!r.ok) throw new Error(d.error || r.statusText);
+  return d;
+}
+const SEVS = ["critical", "high", "medium", "low", "info"];
+const sevBadge = s => s ? `<span class="sev ${esc(s)}">${esc(s)}</span>` : "";
+const verdictBadge = v => `<span class="verdict ${v === "Not observed" ? "Not" : esc(v)}">${esc(v)}</span>`;
+const ratingBadge = r => `<span class="rating ${esc(r)}">${esc(r)}</span>`;
+// Colour follows the entity: fixed protocol → slot map (dark-mode validated categorical order).
+const PROTO_COLOR = {SSH: "var(--s1)", HTTP: "var(--s2)", DNS: "var(--s3)", TLS: "var(--s4)", TCP: "var(--s5)", UDP: "var(--s7)", Other: "var(--other)"};
+const SERIES = ["var(--s1)", "var(--s2)", "var(--s3)"];
+const protoColor = p => PROTO_COLOR[p] || "var(--other)";
+const SEV_COLOR = {critical: "var(--critical)", high: "var(--serious)", medium: "var(--warning)", low: "var(--low)", info: "#555"};
+
+function openDoc(path, title) {
+  $("#modalTitle").textContent = title || path;
+  $("#modalFrame").src = "/api/doc?path=" + encodeURIComponent(path);
+  $("#modalDl").href = "/api/file?dl=1&path=" + encodeURIComponent(path);
+  $("#modal").classList.add("on");
+}
+$("#modalClose").onclick = () => { $("#modal").classList.remove("on"); $("#modalFrame").src = "about:blank"; };
+document.addEventListener("keydown", e => { if (e.key === "Escape") $("#modalClose").click(); });
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-doc]"); if (a) { e.preventDefault(); openDoc(a.dataset.doc, a.dataset.title); }
+});
+
+// ================================================================== charts (SVG, hover layer)
+const NS = "http://www.w3.org/2000/svg";
+function niceMax(v) { if (v <= 0) return 1; const e = Math.pow(10, Math.floor(Math.log10(v))); const f = v / e; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * e; }
+function ticks(max, n = 4) { const step = max / n; return Array.from({length: n + 1}, (_, i) => i * step); }
+function shortN(v) { return v >= 1e9 ? (v / 1e9).toFixed(1) + "G" : v >= 1e6 ? (v / 1e6).toFixed(1) + "M" : v >= 1e4 ? (v / 1e3).toFixed(0) + "k" : v >= 1e3 ? (v / 1e3).toFixed(1) + "k" : (Math.round(v * 100) / 100).toString(); }
+
+function frame(el, height) {
+  el.innerHTML = "";
+  el.classList.add("chart-wrap");
+  const W = Math.max(el.clientWidth || 600, 260), H = height;
+  const svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
+  el.appendChild(svg);
+  const tip = document.createElement("div"); tip.className = "tip"; el.appendChild(tip);
+  return {svg, tip, W, H};
+}
+function add(svg, tag, attrs, text) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; svg.appendChild(e); return e; }
+function axes(svg, m, W, H, ymax, yfmt) {
+  for (const t of ticks(ymax)) {
+    const y = H - m.b - (t / ymax) * (H - m.t - m.b);
+    add(svg, "line", {x1: m.l, x2: W - m.r, y1: y, y2: y, stroke: t === 0 ? "#474747" : "#303030", "stroke-width": 1});
+    add(svg, "text", {x: m.l - 6, y: y + 4, "text-anchor": "end", fill: "#9c9c9c", "font-size": 11}, yfmt(t));
+  }
+}
+function placeTip(tip, el, x, y, html) {
+  tip.innerHTML = html; tip.style.display = "block";
+  const w = tip.offsetWidth, cw = el.clientWidth;
+  tip.style.left = Math.min(Math.max(x + 14, 0), cw - w - 4) + "px"; tip.style.top = Math.max(y - 10, 0) + "px";
+}
+
+/* Multi-series line chart with crosshair tooltip and optional alert markers. */
+function lineChart(el, o) {
+  const series = o.series.filter(s => s.values.length);
+  const legend = series.length > 1 ? `<div class="legend">${series.map(s => `<span><span class="ln" style="background:${s.color}"></span>${esc(s.name)}</span>`).join("")}${o.markers && o.markers.length ? '<span><span class="sw" style="background:var(--serious)"></span>alert first seen</span>' : ""}</div>` : "";
+  el.innerHTML = legend + "<div></div>";
+  const host = el.lastElementChild;
+  const {svg, tip, W, H} = frame(host, o.height || 210);
+  const m = {l: 44, r: 12, t: o.markers && o.markers.length ? 16 : 8, b: 24};
+  const n = Math.max(...series.map(s => s.values.length), 1);
+  const ymax = niceMax(Math.max(1, ...series.flatMap(s => s.values)));
+  axes(svg, m, W, H, ymax, o.yfmt || shortN);
+  const X = i => m.l + (n <= 1 ? 0 : i / (n - 1)) * (W - m.l - m.r);
+  const Y = v => H - m.b - (v / ymax) * (H - m.t - m.b);
+  const xt = Math.min(6, n);
+  for (let k = 0; k < xt; k++) { const i = Math.round(k * (n - 1) / Math.max(xt - 1, 1)); add(svg, "text", {x: X(i), y: H - 6, "text-anchor": k === 0 ? "start" : k === xt - 1 ? "end" : "middle", fill: "#9c9c9c", "font-size": 11}, o.xfmt(i)); }
+  if (o.area && series.length === 1) {
+    const s = series[0]; let d = `M${X(0)},${Y(0)}`; s.values.forEach((v, i) => d += `L${X(i)},${Y(v)}`); d += `L${X(s.values.length - 1)},${Y(0)}Z`;
+    add(svg, "path", {d, fill: s.color, opacity: 0.14});
+  }
+  for (const s of series) { let d = ""; s.values.forEach((v, i) => d += (i ? "L" : "M") + X(i) + "," + Y(v)); add(svg, "path", {d, fill: "none", stroke: s.color, "stroke-width": 2, "stroke-linejoin": "round"}); }
+  const mk = [];
+  for (const k of (o.markers || [])) {
+    const x = X(k.i);
+    add(svg, "line", {x1: x, x2: x, y1: m.t - 2, y2: H - m.b, stroke: SEV_COLOR[k.sev] || "var(--serious)", "stroke-width": 1, "stroke-dasharray": "3 3", opacity: .8});
+    add(svg, "path", {d: `M${x - 5},${m.t - 12} L${x + 5},${m.t - 12} L${x},${m.t - 3}Z`, fill: SEV_COLOR[k.sev] || "var(--serious)", stroke: "#191919", "stroke-width": 1.5});
+    mk.push({x, k});
+  }
+  const cross = add(svg, "line", {x1: 0, x2: 0, y1: m.t, y2: H - m.b, stroke: "#9c9c9c", "stroke-width": 1, opacity: 0});
+  const dots = series.map(s => add(svg, "circle", {r: 4, fill: s.color, stroke: "#191919", "stroke-width": 2, opacity: 0}));
+  const hit = add(svg, "rect", {x: m.l, y: 0, width: W - m.l - m.r, height: H - m.b, fill: "transparent"});
+  hit.addEventListener("mousemove", ev => {
+    const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width;
+    const i = Math.max(0, Math.min(n - 1, Math.round((px - m.l) / (W - m.l - m.r) * (n - 1))));
+    cross.setAttribute("x1", X(i)); cross.setAttribute("x2", X(i)); cross.setAttribute("opacity", .6);
+    series.forEach((s, j) => { dots[j].setAttribute("cx", X(i)); dots[j].setAttribute("cy", Y(s.values[i] || 0)); dots[j].setAttribute("opacity", 1); });
+    const near = mk.filter(q => Math.abs(q.x - X(i)) < 8).map(q => `<div>⚑ ${esc(q.k.label)}</div>`).join("");
+    placeTip(tip, host, X(i) * r.width / W, 10, `<b>${esc(o.xfmt(i, true))}</b>` + series.map(s => `<div><span class="sw" style="background:${s.color}"></span>${esc(s.name)}: ${(o.vfmt || fmtN)(s.values[i] || 0)}</div>`).join("") + near);
+  });
+  hit.addEventListener("mouseleave", () => { tip.style.display = "none"; cross.setAttribute("opacity", 0); dots.forEach(d => d.setAttribute("opacity", 0)); });
+}
+
+/* Scatter (≤3 series), nearest-point tooltip. */
+function scatterChart(el, o) {
+  const series = o.series.filter(s => s.points.length).slice(0, 3);
+  el.innerHTML = (series.length > 1 ? `<div class="legend">${series.map(s => `<span><span class="sw" style="background:${s.color};border-radius:50%"></span>${esc(s.name)}</span>`).join("")}</div>` : "") + "<div></div>";
+  const host = el.lastElementChild;
+  const {svg, tip, W, H} = frame(host, o.height || 220);
+  const m = {l: 48, r: 14, t: 10, b: 26};
+  const pts = series.flatMap(s => s.points);
+  if (!pts.length) { host.innerHTML = '<div class="empty">No data</div>'; return; }
+  const xmin = Math.min(...pts.map(p => p[0])), xmax = Math.max(...pts.map(p => p[0]), xmin + 1e-6);
+  const ymax = niceMax(Math.max(...pts.map(p => p[1]), 1e-6));
+  axes(svg, m, W, H, ymax, o.yfmt || shortN);
+  const X = x => m.l + (x - xmin) / (xmax - xmin) * (W - m.l - m.r), Y = y => H - m.b - y / ymax * (H - m.t - m.b);
+  for (let k = 0; k < 5; k++) { const v = xmin + k * (xmax - xmin) / 4; add(svg, "text", {x: X(v), y: H - 6, "text-anchor": k === 0 ? "start" : k === 4 ? "end" : "middle", fill: "#9c9c9c", "font-size": 11}, o.xfmt(v)); }
+  if (o.ylabel) add(svg, "text", {x: m.l, y: m.t - 0, fill: "#9c9c9c", "font-size": 11}, "");
+  const all = [];
+  series.forEach(s => s.points.forEach(p => { add(svg, "circle", {cx: X(p[0]), cy: Y(p[1]), r: 4, fill: s.color, stroke: "#191919", "stroke-width": 2}); all.push({x: X(p[0]), y: Y(p[1]), p, s}); }));
+  const ring = add(svg, "circle", {r: 7, fill: "none", stroke: "#efefef", "stroke-width": 1.5, opacity: 0});
+  const hit = add(svg, "rect", {x: 0, y: 0, width: W, height: H, fill: "transparent"});
+  hit.addEventListener("mousemove", ev => {
+    const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width, py = (ev.clientY - r.top) * H / r.height;
+    let best = null, bd = 1e9; for (const q of all) { const d = (q.x - px) ** 2 + (q.y - py) ** 2; if (d < bd) { bd = d; best = q; } }
+    if (!best || bd > 900) { tip.style.display = "none"; ring.setAttribute("opacity", 0); return; }
+    ring.setAttribute("cx", best.x); ring.setAttribute("cy", best.y); ring.setAttribute("opacity", 1);
+    placeTip(tip, host, best.x * r.width / W, best.y * r.height / H - 30, `<b>${esc(best.s.name)}</b><div>${esc(o.tipfmt(best.p))}</div>`);
+  });
+  hit.addEventListener("mouseleave", () => { tip.style.display = "none"; ring.setAttribute("opacity", 0); });
+}
+
+/* Vertical columns (histogram), per-bar tooltip. */
+function columns(el, rows, o = {}) {
+  const {svg, tip, W, H} = frame(el, o.height || 190);
+  const m = {l: 40, r: 8, t: 8, b: 26};
+  const ymax = niceMax(Math.max(1, ...rows.map(r => r.value)));
+  axes(svg, m, W, H, ymax, shortN);
+  const bw = (W - m.l - m.r) / Math.max(rows.length, 1);
+  rows.forEach((r, i) => {
+    const h = r.value / ymax * (H - m.t - m.b), x = m.l + i * bw + 1, y = H - m.b - h, w = Math.max(bw - 2, 1);
+    if (h > 0) add(svg, "path", {d: `M${x},${H - m.b} V${y + Math.min(4, h)} Q${x},${y} ${x + Math.min(4, w / 2)},${y} H${x + w - Math.min(4, w / 2)} Q${x + w},${y} ${x + w},${y + Math.min(4, h)} V${H - m.b}Z`, fill: o.color || "var(--s1)"});
+    if (rows.length <= 14 || i % Math.ceil(rows.length / 10) === 0) add(svg, "text", {x: x + w / 2, y: H - 8, "text-anchor": "middle", fill: "#9c9c9c", "font-size": 10.5}, r.label);
+    const hit = add(svg, "rect", {x: m.l + i * bw, y: m.t, width: bw, height: H - m.t - m.b, fill: "transparent"});
+    hit.addEventListener("mousemove", ev => { const rr = svg.getBoundingClientRect(); placeTip(tip, el, (x + w / 2) * rr.width / W, 10, `<b>${esc(r.label)}</b><div>${fmtN(r.value)} ${esc(o.unit || "")}</div>`); });
+    hit.addEventListener("mouseleave", () => tip.style.display = "none");
+  });
+}
+
+function barsH(rows, o = {}) {
+  if (!rows.length) return '<div class="empty">No data</div>';
+  const max = Math.max(...rows.map(r => r.value), 1);
+  return rows.map(r => `<div class="bar-row" title="${esc(r.label)}: ${esc((o.fmt || fmtN)(r.value))}"><span class="lbl ${o.mono ? "mono" : ""}">${esc(r.label)}</span><div class="bar-track"><div class="bar" style="width:${(r.value / max * 100).toFixed(1)}%;background:${r.color || o.color || "var(--s1)"}"></div></div><span class="num">${esc((o.fmt || fmtN)(r.value))}</span></div>`).join("");
+}
+
+// ================================================================== shared analysis renderer
+function filesPanel(rep) {
+  if (!rep || !rep.dir || !rep.files || !rep.files.length) return '<div class="empty">No reports generated yet</div>';
+  const order = f => f === "REPORT.md" ? 0 : f.startsWith("case_") ? 1 : f.endsWith(".md") ? 2 : f.endsWith(".csv") ? 3 : 4;
+  return `<div class="small muted" style="margin-bottom:8px">Folder <span class="mono">${esc(rep.dir)}/</span></div><div class="files">` +
+    [...rep.files].sort((a, b) => order(a) - order(b) || a.localeCompare(b)).map(f => {
+      const p = rep.dir + "/" + f, viewable = /\.(md|csv|txt)$/.test(f);
+      return `<div class="file"><span class="nm" title="${esc(f)}">${esc(f)}</span>${viewable ? `<button class="btn sm" data-doc="${esc(p)}" data-title="${esc(f)}">View</button>` : ""}<a class="btn sm" href="/api/file?dl=1&path=${encodeURIComponent(p)}">⇩</a></div>`;
+    }).join("") + "</div>";
+}
+
+function caseCardsHTML(cases, live) {
+  return cases.map(c => `<div class="ccard ${live ? (c.verdict === "Not observed" ? "live-off" : "live-on") : ""}">
+    <div class="id">${esc(c.id)} · ${esc(c.mitre)}</div><div class="t">${esc(c.title)}</div>
+    ${verdictBadge(c.verdict)} ${sevBadge(c.severity)}
+    <div class="score" title="score ${c.score}/100"><div style="width:${c.score}%"></div></div>
+    <div>${c.rules.map(r => `<span class="chip ${c.rules_fired.includes(r) ? "on" : ""}">${esc(r)}</span>`).join("")}</div>
+    ${!live && c.indicators.length ? `<div class="small muted" style="margin-top:6px">${c.indicators.slice(0, 2).map(esc).join("<br>")}</div>` : ""}
+  </div>`).join("");
+}
+
+function alertsTable(alerts, openSet, newIds) {
+  if (!alerts.length) return '<div class="empty">No alerts</div>';
+  return `<table><thead><tr><th>Severity</th><th>Rule</th><th>Title</th><th>Source → target</th><th>ATT&amp;CK</th><th class="num">Hits</th><th>First seen (UTC)</th></tr></thead><tbody>` +
+    alerts.map(a => `<tr class="click alert-row ${newIds && newIds.has(a.id) ? "new" : ""}" data-aid="${a.id}"><td>${sevBadge(a.severity)}</td><td class="mono nowrap">${esc(a.rule)}</td><td>${esc(a.title)}</td><td class="mono small">${esc(a.src)} → ${esc(a.dst)}</td><td class="small">${esc(a.mitre)}</td><td class="num">${fmtN(a.count)}</td><td class="mono small nowrap">${esc(a.first_seen_utc)}</td></tr>` +
+      (openSet && openSet.has(a.id) ? `<tr class="detail"><td colspan="7" class="detail">${esc(a.description)}<ul>${a.evidence.map(e => `<li>${esc(e)}</li>`).join("")}</ul></td></tr>` : "")).join("") + "</tbody></table>";
+}
+function bindAlertToggles(el, alerts, openSet, rerender) {
+  $$(".alert-row", el).forEach(tr => tr.onclick = () => { const id = +tr.dataset.aid; openSet.has(id) ? openSet.delete(id) : openSet.add(id); rerender(); });
+}
+
+function renderAnalysis(root, res, extra = {}) {
+  const S = res.summary, tl = res.timeline;
+  const span = S.duration || 0;
+  const tabs = [["overview", "Overview"], ["alerts", "Alerts", res.alerts.length], ["detail", "Case detail"], ["findings", "Findings", res.findings.length],
+    ["flows", "Flows", res.flows_total], ["timeline", "Timeline", res.events.length]];
+  if (extra.artifacts) tabs.push(["committed", "Committed data"]);
+  tabs.push(["reports", "Reports", (extra.reports && extra.reports.files || []).length]);
+  root.innerHTML = `<div class="tabs">${tabs.map((t, i) => `<button data-t="${t[0]}" class="${i ? "" : "on"}">${t[1]}${t[2] != null ? `<span class="n">${fmtN(t[2])}</span>` : ""}</button>`).join("")}</div>` +
+    tabs.map((t, i) => `<div class="tabpanel ${i ? "" : "on"}" data-p="${t[0]}"></div>`).join("");
+  const P = k => $(`.tabpanel[data-p="${k}"]`, root);
+  const done = new Set();
+  const render = {
+    overview() {
+      const sev = res.severity;
+      P("overview").innerHTML = `<div class="kpis">
+        <div class="kpi"><div class="l">Packets</div><div class="v">${fmtN(S.packets)}</div><div class="x">${fmtN(S.avg_pps)} pkt/s avg</div></div>
+        <div class="kpi"><div class="l">Data volume</div><div class="v">${fmtB(S.bytes)}</div><div class="x">frame bytes</div></div>
+        <div class="kpi"><div class="l">Flows</div><div class="v">${fmtN(S.flows)}</div><div class="x">${fmtN(S.hosts)} hosts</div></div>
+        <div class="kpi"><div class="l">Capture window</div><div class="v">${fmtDur(span)}</div><div class="x mono">${esc(S.first_utc.slice(0, 19))}</div></div>
+        <div class="kpi"><div class="l">Alerts</div><div class="v">${fmtN(S.alerts)}</div><div class="sev-row">${SEVS.filter(s => sev[s]).map(s => `<span class="sev ${s}">${sev[s]} ${s}</span>`).join("") || '<span class="muted small">none</span>'}</div></div>
+        <div class="kpi"><div class="l">Evidence SHA-256</div><div class="mono small break" style="margin-top:6px">${esc(res.source.sha256.slice(0, 32))}…</div><div class="x">${fmtB(res.source.size)} · ${esc(res.source.name)}</div></div>
+      </div>
+      <div class="case-cards">${caseCardsHTML(res.cases, false)}</div>
+      <div class="grid">
+        <div class="card s8"><h2>Traffic over time <span class="hint">packets per ${esc(tl.bucket)} s bucket, UTC</span></h2><div id="aTraffic"></div></div>
+        <div class="card s4"><h2>Protocols <span class="hint">packets</span></h2>${barsH(res.protocols.slice(0, 8).map(p => ({label: p[0], value: p[1], color: protoColor(p[0])})))}</div>
+        <div class="card s6"><h2>Top talkers</h2><div class="scroll"><table><thead><tr><th>Source → destination</th><th class="num">Bytes</th><th class="num">Packets</th></tr></thead><tbody>${res.talkers.map(t => `<tr><td class="mono small">${esc(t.src)} → ${esc(t.dst)}</td><td class="num">${fmtB(t.bytes)}</td><td class="num">${fmtN(t.packets)}</td></tr>`).join("")}</tbody></table></div></div>
+        <div class="card s3"><h2>Services <span class="hint">packets</span></h2>${barsH(res.services.slice(0, 8).map(s => ({label: s[0], value: s[1]})), {mono: true})}</div>
+        <div class="card s3"><h2>Connection states</h2>${barsH((S.conn_states || []).map(s => ({label: s[0], value: s[1]})), {mono: true, color: "var(--s3)"})}<div class="small muted">SF complete · S0 no reply · S1 open · REJ refused · RSTO reset</div></div>
+      </div>`;
+      const apps = Object.keys(tl.series);
+      lineChart($("#aTraffic", root), {
+        series: apps.map(a => ({name: a, color: protoColor(a), values: tl.series[a]})),
+        xfmt: (i, full) => full ? hms(tl.t0 + i * tl.bucket) + " UTC" : hms(tl.t0 + i * tl.bucket),
+        markers: res.alerts.map(a => ({i: Math.min(Math.floor((a.first_seen - tl.t0) / tl.bucket), (tl.bytes.length || 1) - 1), sev: a.severity, label: `${a.rule} ${a.title}`})),
+        height: 230,
+      });
+    },
+    alerts() {
+      const open = new Set();
+      const draw = () => { P("alerts").innerHTML = `<div class="card"><h2>Alerts <span class="hint">highest severity first · click a row for evidence</span></h2>${alertsTable(res.alerts, open)}</div>`; bindAlertToggles(P("alerts"), res.alerts, open, draw); };
+      draw();
+    },
+    detail() { renderCaseDetail(P("detail"), res); },
+    findings() {
+      const counts = {Certain: 0, Likely: 0, Inferred: 0}; res.findings.forEach(f => counts[f.rating]++);
+      P("findings").innerHTML = `<div class="card"><h2>Findings &amp; confidence <span class="hint">Certain = directly observed · Likely = one interpretive step · Inferred = consistent, not provable</span></h2>
+        <div class="row" style="margin-bottom:10px">${Object.entries(counts).map(([k, v]) => `${ratingBadge(k)} <span class="small">${v}</span>`).join(" ")}</div>
+        <table><thead><tr><th>ID</th><th>Case</th><th>Finding</th><th>ATT&amp;CK</th><th>Rating</th><th>Evidence</th><th>Justification</th></tr></thead><tbody>${res.findings.map(f => `<tr><td class="mono nowrap">${esc(f.id)}</td><td class="mono">${esc(f.case)}</td><td>${esc(f.claim)}</td><td class="small">${esc(f.mitre)}</td><td>${ratingBadge(f.rating)}</td><td class="small muted">${esc(f.evidence)}</td><td class="small muted">${esc(f.why)}</td></tr>`).join("")}</tbody></table></div>`;
+    },
+    flows() {
+      const draw = q => {
+        const rows = res.flows.filter(f => !q || `${f.src} ${f.dst} ${f.sport} ${f.dport} ${f.app} ${f.state}`.toLowerCase().includes(q)).slice(0, 600);
+        $("#flowBody", root).innerHTML = rows.map(f => `<tr><td class="num">${f.id}</td><td class="mono small nowrap">${esc(f.start_utc)}</td><td class="mono small">${esc(f.src)}:${f.sport}</td><td class="mono small">${esc(f.dst)}:${f.dport}</td><td>${esc(f.proto)}</td><td>${esc(f.app)}</td><td class="mono">${esc(f.state)}</td><td class="num">${fmtN(f.pkts)}</td><td class="num">${fmtN(f.c2s)}</td><td class="num">${fmtN(f.s2c)}</td><td class="num">${f.duration.toFixed(2)}</td></tr>`).join("");
+        $("#flowCount", root).textContent = `${rows.length} of ${fmtN(res.flows_total)} flows shown`;
+      };
+      P("flows").innerHTML = `<div class="card"><h2>Reconstructed flows <span class="hint" id="flowCount"></span></h2><input type="text" class="filter" id="flowQ" placeholder="Filter by IP, port, protocol, state…">
+        <div class="scroll tall"><table><thead><tr><th class="num">#</th><th>Start (UTC)</th><th>Client</th><th>Server</th><th>Proto</th><th>Service</th><th>State</th><th class="num">Pkts</th><th class="num">Client→server B</th><th class="num">Server→client B</th><th class="num">Dur (s)</th></tr></thead><tbody id="flowBody"></tbody></table></div></div>`;
+      $("#flowQ", root).oninput = e => draw(e.target.value.trim().toLowerCase());
+      draw("");
+    },
+    timeline() {
+      P("timeline").innerHTML = `<div class="card"><h2>Key events <span class="hint">UTC · generated timeline.csv</span></h2><div class="scroll tall"><table><thead><tr><th>Time (UTC)</th><th>Source</th><th>Destination</th><th>Event</th><th>Reference</th></tr></thead><tbody>${res.events.map(e => `<tr><td class="mono small nowrap">${esc(e.utc)}</td><td class="mono small">${esc(e.src)}</td><td class="mono small">${esc(e.dst)}</td><td>${e.event.startsWith("ALERT") ? "<b>" + esc(e.event) + "</b>" : esc(e.event)}</td><td class="small muted">${esc(e.ref)}</td></tr>`).join("")}</tbody></table></div></div>`;
+    },
+    committed() { renderCommitted(P("committed"), extra.artifacts); },
+    reports() {
+      P("reports").innerHTML = `<div class="card"><h2>Generated report bundle <span class="hint">${esc(extra.modeLabel || "")}</span></h2>${filesPanel(extra.reports)}</div>`;
+    },
+  };
+  const show = k => { $$(".tabs button", root).forEach(b => b.classList.toggle("on", b.dataset.t === k)); $$(".tabpanel", root).forEach(p => p.classList.toggle("on", p.dataset.p === k)); if (!done.has(k)) { done.add(k); render[k](); } };
+  $$(".tabs button", root).forEach(b => b.onclick = () => show(b.dataset.t));
+  show("overview");
+  root._redraw = () => { const k = $(".tabs button.on", root).dataset.t; done.clear(); show(k); };
+}
+
+function renderCaseDetail(el, res) {
+  const parts = [];
+  const t0 = res.summary.first_ts, span = res.summary.duration;
+  const ssh = res.ssh, http = res.http, dns = res.dns, tls = res.tls;
+  if (ssh.total || ssh.banners.length) parts.push(`<div class="grid"><div class="card s12"><h2>Case 01 — SSH sessions <span class="hint">${fmtN(ssh.total)} SSH connection attempts</span></h2>
+    <div class="grid" style="margin:0"><div class="s7"><div class="small muted" style="margin-bottom:4px">Session start vs bytes transferred</div><div id="dSsh"></div></div>
+    <div class="s5"><table><thead><tr><th>Client</th><th>Server</th><th class="num">Sessions</th><th class="num">Span</th><th class="num">/min</th></tr></thead><tbody>${ssh.pairs.map(p => `<tr><td class="mono small">${esc(p.client)}</td><td class="mono small">${esc(p.server)}</td><td class="num">${p.sessions}</td><td class="num">${p.span} s</td><td class="num">${p.per_min}</td></tr>`).join("")}</tbody></table>
+    <h2 style="margin-top:14px">Banners</h2><table><tbody>${ssh.banners.map(b => `<tr><td class="mono small">${esc(b.banner)}</td><td class="small muted">${esc(b.role)}</td><td class="num">${b.n}</td></tr>`).join("")}</tbody></table></div></div></div></div>`);
+  if (http.total) parts.push(`<div class="grid"><div class="card s8"><h2>Case 02 — HTTP requests <span class="hint">${http.total} requests · ${http.sqli} SQLi · ${http.outfile} OUTFILE · ${http.exfil} downloads · ${http.scanner} scanner UA</span></h2>
+    <div class="scroll"><table><thead><tr><th>Time (UTC)</th><th>Client</th><th>Request</th><th>Status</th><th>Flags</th></tr></thead><tbody>${http.requests.slice(0, 500).map(r => `<tr><td class="mono small nowrap">${esc(r.utc.slice(11))}</td><td class="mono small">${esc(r.src)}</td><td class="mono small break"><b>${esc(r.method)}</b> ${esc(r.uri)}</td><td class="mono">${esc(r.code || "—")}</td><td class="nowrap">${["sqli", "outfile", "exfil", "creds", "scanner"].filter(k => r[k]).map(k => `<span class="tag">${k}</span>`).join(" ")}</td></tr>`).join("")}</tbody></table></div></div>
+    <div class="card s4"><h2>Status codes</h2>${barsH(http.status.map(s => ({label: s[0], value: s[1]})), {mono: true, color: "var(--s2)"})}
+    <h2 style="margin-top:14px">User agents</h2>${barsH(http.agents.map(a => ({label: a[0], value: a[1]})), {color: "var(--s2)"})}</div></div>`);
+  if (dns.queries) parts.push(`<div class="grid"><div class="card s4"><h2>Case 03 — DNS record types <span class="hint">${fmtN(dns.queries)} queries</span></h2>${barsH(dns.qtypes.map(q => ({label: q[0], value: q[1]})), {mono: true, color: "var(--s3)"})}
+    <div class="kv" style="margin-top:12px"><dt>Unique names</dt><dd>${fmtN(dns.unique)}</dd><dt>dnscat-tagged</dt><dd>${fmtN(dns.dnscat)}</dd><dt>Long / high entropy</dt><dd>${fmtN(dns.suspicious)}</dd><dt>Mean / max length</dt><dd>${dns.mean_len} / ${dns.max_len} chars</dd><dt>Mean entropy</dt><dd>${dns.mean_entropy} bits/char</dd></div></div>
+    <div class="card s4"><h2>Query-name length <span class="hint">characters</span></h2><div id="dDnsLen"></div></div>
+    <div class="card s4"><h2>Base domains</h2>${barsH(dns.domains.map(d => ({label: d[0], value: d[1]})), {mono: true, color: "var(--s3)"})}</div>
+    <div class="card s12"><h2>Queries <span class="hint">suspicious first</span></h2><div class="scroll"><table><thead><tr><th>Time (UTC)</th><th>Type</th><th class="num">Len</th><th class="num">Entropy</th><th>Name</th></tr></thead><tbody>${dns.samples.slice(0, 300).map(d => `<tr><td class="mono small nowrap">${esc(d.utc.slice(11))}</td><td class="mono">${esc(d.qtype)}</td><td class="num">${d.length}</td><td class="num">${d.entropy}</td><td class="mono small break">${d.suspicious ? "⚠ " : ""}${esc(d.name)}</td></tr>`).join("")}</tbody></table></div></div></div>`);
+  if (tls.groups.length || tls.sni.length || tls.uploads.length) parts.push(`<div class="grid"><div class="card s8"><h2>Case 04 — Connection intervals <span class="hint">time between successive connections per destination</span></h2><div id="dBeacon"></div></div>
+    <div class="card s4"><h2>TLS SNI</h2>${barsH(tls.sni.map(s => ({label: s[0], value: s[1]})), {mono: true, color: "var(--s4)"})}
+    ${tls.sni_ips.filter(s => s.ips.length > 1).map(s => `<div class="note" style="margin-top:10px">SNI <b class="mono">${esc(s.sni)}</b> served from ${s.ips.length} IPs: <span class="mono">${s.ips.map(esc).join(", ")}</span></div>`).join("")}</div>
+    <div class="card s7"><h2>Periodic connection groups</h2><div class="scroll"><table><thead><tr><th>Source → destination</th><th class="num">Conns</th><th class="num">Median</th><th class="num">MAD</th><th class="num">CV</th><th>Beacon</th></tr></thead><tbody>${tls.groups.map(g => `<tr><td class="mono small">${esc(g.src)} → ${esc(g.dst)}:${g.dport}</td><td class="num">${g.n}</td><td class="num">${g.median.toFixed(1)} s</td><td class="num">${g.mad.toFixed(1)} s</td><td class="num">${g.cv.toFixed(2)}</td><td>${g.beacon ? '<span class="sev high">beacon</span>' : '<span class="muted small">no</span>'}</td></tr>`).join("")}</tbody></table></div></div>
+    <div class="card s5"><h2>Large uploads <span class="hint">≥ 50 KB client→server</span></h2>${tls.uploads.length ? `<table><thead><tr><th>Destination</th><th class="num">Bytes</th><th>To beacon</th></tr></thead><tbody>${tls.uploads.map(u => `<tr><td class="mono small">${esc(u.src)} → ${esc(u.dst)}</td><td class="num">${fmtN(u.bytes)}</td><td>${u.beacon_endpoint ? '<span class="sev critical">yes</span>' : "no"}</td></tr>`).join("")}</tbody></table>` : '<div class="empty">None</div>'}</div></div>`);
+  el.innerHTML = parts.join("") || '<div class="card"><div class="empty">No SSH, HTTP, DNS or TLS/beaconing activity in this capture.</div></div>';
+  if ($("#dSsh", el)) scatterChart($("#dSsh", el), {series: [{name: "SSH session", color: "var(--s1)", points: ssh.sessions.map(s => [s.rel, s.bytes])}], xfmt: v => fmtRel(v, span), yfmt: v => shortN(v) + "B",
+    tipfmt: p => `+${p[0].toFixed(1)} s · ${fmtN(p[1])} bytes`});
+  if ($("#dDnsLen", el)) columns($("#dDnsLen", el), dns.len_hist.map(h => ({label: h.bin, value: h.n})), {color: "var(--s3)", unit: "queries"});
+  if ($("#dBeacon", el)) {
+    const gs = tls.groups.slice(0, 3);
+    scatterChart($("#dBeacon", el), {series: gs.map((g, i) => ({name: `${g.dst}:${g.dport}${g.beacon ? " (beacon)" : ""}`, color: SERIES[i], points: g.points})), xfmt: v => fmtRel(v, span), yfmt: v => shortN(v) + " s",
+      tipfmt: p => `+${fmtDur(p[0])} into capture · interval ${p[1].toFixed(2)} s`, height: 240});
+  }
+}
+
+function renderCommitted(el, A) {
+  if (!A) { el.innerHTML = ""; return; }
+  const I = A.integrity, nf = A.netflow;
+  el.innerHTML = `<div class="grid">
+    <div class="card s4"><h2>Evidence integrity</h2><div class="kv"><dt>Sealed pcap</dt><dd class="mono">${esc(I.pcap)}</dd><dt>Size</dt><dd>${fmtN(I.size)} B</dd><dt>Committed SHA-256</dt><dd class="mono small">${esc(I.expected)}</dd><dt>Recomputed</dt><dd class="mono small">${esc(I.actual)}</dd><dt>Status</dt><dd>${I.ok ? '<span class="pill"><span class="dot ok"></span>match</span>' : '<span class="pill"><span class="dot bad"></span>MISMATCH</span>'}</dd><dt>Provenance</dt><dd>${esc(A.provenance)}</dd></div></div>
+    <div class="card s4"><h2>Zeek logs <span class="hint">records per log</span></h2>${barsH(Object.entries(A.zeek_logs).filter(([k]) => !["loaded_scripts", "packet_filter", "stats", "capture_loss"].includes(k)).map(([k, v]) => ({label: k, value: v})), {mono: true, color: "var(--s3)"})}</div>
+    <div class="card s4"><h2>NetFlow export <span class="hint">nfdump</span></h2><div class="kv"><dt>nfcapd files</dt><dd>${nf.files}</dd><dt>Flow records</dt><dd>${fmtN(nf.records)}</dd><dt>Packets</dt><dd>${fmtN(nf.packets)}</dd><dt>Bytes</dt><dd>${fmtN(nf.bytes)}</dd></div>
+      <h2 style="margin-top:14px">Documents</h2>${A.docs.map(d => `<div><a href="#" data-doc="${esc(d.path)}" data-title="${esc(d.label)}">${esc(d.label)}</a></div>`).join("")}</div>
+    <div class="card s12"><h2>Analyst timeline <span class="hint">committed timeline/timeline.csv</span></h2><div class="scroll"><table><thead><tr><th>Time (UTC)</th><th>Source</th><th>Destination</th><th>Event</th><th>Evidence</th></tr></thead><tbody>${A.timeline.map(r => `<tr><td class="mono small nowrap">${esc(r.timestamp_utc)}</td><td class="mono small">${esc(r.source)}</td><td class="mono small">${esc(r.destination)}</td><td>${esc(r.event)}</td><td class="small muted">${esc(r.evidence_ref)}</td></tr>`).join("")}</tbody></table></div></div>
+    <div class="card s12"><h2>Zeek flows <span class="hint">committed flows/*_flows.csv</span></h2><div class="scroll"><table><thead><tr><th>Flow</th><th>Start (UTC)</th><th>Client</th><th>Server</th><th>Service</th><th>State</th><th class="num">Orig pkts</th><th class="num">Resp pkts</th><th class="num">Orig IP B</th><th class="num">Resp IP B</th><th class="num">Dur (s)</th></tr></thead><tbody>${A.zeek_flows.map(f => `<tr><td class="mono small">${esc(f.flow_id)}</td><td class="mono small nowrap">${esc(f.start_time_utc)}</td><td class="mono small">${esc(f.src_ip)}:${esc(f.src_port)}</td><td class="mono small">${esc(f.dst_ip)}:${esc(f.dst_port)}</td><td>${esc(f.service)}</td><td class="mono">${esc(f.conn_state)}</td><td class="num">${esc(f.orig_pkts)}</td><td class="num">${esc(f.resp_pkts)}</td><td class="num">${fmtN(+f.orig_ip_bytes)}</td><td class="num">${fmtN(+f.resp_ip_bytes)}</td><td class="num">${esc(f.duration_s)}</td></tr>`).join("")}</tbody></table></div></div>
+    <div class="card s6"><h2>NetFlow records <span class="hint">first ${nf.rows.length}</span></h2><div class="scroll"><table><thead><tr><th>First seen</th><th>Src</th><th>Dst</th><th class="num">Pkts</th><th class="num">Bytes</th></tr></thead><tbody>${nf.rows.map(r => `<tr><td class="mono small nowrap">${esc(r.firstSeen)}</td><td class="mono small">${esc(r.srcAddr)}:${esc(r.srcPort)}</td><td class="mono small">${esc(r.dstAddr)}:${esc(r.dstPort)}</td><td class="num">${esc(r.packets)}</td><td class="num">${esc(r.bytes)}</td></tr>`).join("")}</tbody></table></div><div class="small muted" style="margin-top:6px">nfdump prints firstSeen in the capture host's local time (UTC−5); see report/data_provenance.md.</div></div>
+    <div class="card s6"><h2>Excerpts &amp; tshark outputs</h2><table><thead><tr><th>Excerpt</th><th class="num">Bytes</th><th>Hash</th></tr></thead><tbody>${A.excerpts.map(x => `<tr><td class="mono small"><a href="/api/file?dl=1&path=${encodeURIComponent(x.path)}">${esc(x.file)}</a></td><td class="num">${fmtN(x.size)}</td><td>${x.ok ? '<span class="dot ok"></span> ok' : '<span class="dot warn"></span> differs from SHA256SUMS'}</td></tr>`).join("")}</tbody></table>
+      <div style="margin-top:10px">${A.tshark.map(t => `<a href="#" class="chip" data-doc="${esc(t.path)}" data-title="${esc(t.label)}">${esc(t.label)}</a>`).join(" ")}</div></div>
+    ${A.viz.map(v => `<div class="card s12"><h2>Committed chart <span class="hint">${esc(v)}</span></h2><img class="viz" src="/api/file?path=${encodeURIComponent(v)}" alt="committed timeline chart ${esc(v)}"></div>`).join("")}
+    <div class="card s12"><h2>Chain of custody <span class="hint">custody/custody_log.csv</span></h2><table><thead><tr><th>UTC</th><th>Action</th><th>SHA-256</th><th>By</th><th>Note</th></tr></thead><tbody>${A.custody.map(c => `<tr><td class="mono small nowrap">${esc(c.utc)}</td><td>${esc(c.action)}</td><td class="mono small">${esc((c.sha256 || "").slice(0, 16))}…</td><td>${esc(c.by)}</td><td class="small muted">${esc(c.note)}</td></tr>`).join("")}</tbody></table></div>
+  </div>`;
+}
+
+// ================================================================== header / meta
+let META = null, MODE = "cases";
+async function loadMeta() {
+  META = await api("/api/meta");
+  const t = META.tools;
+  const pill = (ok, name, warn) => `<span class="pill" title="${esc(name)}"><span class="dot ${ok ? "ok" : warn ? "warn" : "bad"}"></span>${esc(name)}</span> `;
+  $("#toolPills").innerHTML = pill(t.tshark, "tshark") + pill(t.zeek, "zeek", true) + pill(META.capture, "capture", true);
+  $("#rtIface").innerHTML = META.interfaces.map(i => `<option value="${esc(i.name)}" ${i.name === "lo" ? "selected" : ""}>${esc(i.name)}${i.desc ? " (" + esc(i.desc) + ")" : ""}</option>`).join("") || '<option value="lo">lo</option>';
+  const cur = $("#rtSource").value;
+  $("#rtSource").innerHTML = META.replay_sources.map(s => `<option value="${esc(s.path)}">${esc(s.label)}</option>`).join("");
+  if (cur) $("#rtSource").value = cur;
+  $("#simChecks").innerHTML = META.scenarios.map(s => `<label><input type="checkbox" value="${esc(s)}" checked> ${esc(s)}</label>`).join("");
+  if (!t.zeek) { $("#rtZeek").checked = false; $("#rtZeek").disabled = true; $("#upZeek").checked = false; $("#upZeek").disabled = true; }
+  if (!META.capture) $("#rtMsg").innerHTML = `<div class="note err" style="margin-top:12px">Packet capture is not permitted for this user. Run <span class="mono">sudo usermod -aG wireshark $USER</span>, log out and back in. Replay mode still works.</div>`;
+}
+setInterval(() => { const d = new Date(); $("#clock").textContent = d.toISOString().slice(11, 19) + " UTC"; }, 1000);
+function setMode(m) {
+  MODE = m;
+  $$("#modes button").forEach(b => b.classList.toggle("on", b.dataset.mode === m));
+  $$(".view").forEach(v => v.classList.toggle("on", v.id === "view-" + m));
+  history.replaceState(null, "", "#" + m);
+  if (m === "realtime") { startStream(); loadHistory(); }
+  if (m === "pcap") loadJobs();
+  const a = $(`#view-${m} [id$="Analysis"]`); if (a && a._redraw) setTimeout(a._redraw, 0);
+}
+$$("#modes button").forEach(b => b.onclick = () => setMode(b.dataset.mode));
+
+// ================================================================== CASE LIBRARY
+let CASES = null, SELECTED = null;
+async function loadCases() {
+  const d = await api("/api/cases");
+  if (!d.ready) {
+    $("#casesNote").innerHTML = `<div class="note">${d.error ? "Error: " + esc(d.error) : "Analysing the four sealed case captures and generating the Case Library reports…"}</div>`;
+    setTimeout(loadCases, 1200); return;
+  }
+  $("#casesNote").innerHTML = "";
+  CASES = d;
+  $("#caseCards").innerHTML = d.overview.map(o => `<div class="ccard ${o.folder === SELECTED ? "sel" : ""}" data-case="${esc(o.folder)}">
+    <div class="id">${esc(o.id)} · ${esc(o.folder)}</div><div class="t">${esc(o.title)}</div>
+    ${verdictBadge(o.verdict)} <span class="tag ${/synthetic/i.test(o.provenance) ? "synthetic" : "real"}">${/synthetic/i.test(o.provenance) ? "synthetic" : "real capture"}</span>
+    ${o.integrity ? '<span class="tag" title="SHA-256 matches the committed sidecar">✓ sealed</span>' : '<span class="tag" style="color:var(--critical)">✗ hash mismatch</span>'}
+    <div class="stats"><div><b>${fmtN(o.packets)}</b><span>packets</span></div><div><b>${fmtN(o.flows)}</b><span>flows</span></div><div><b>${fmtDur(o.duration)}</b><span>window</span></div></div>
+    <div class="sev-row">${SEVS.filter(s => o.severity[s]).map(s => `<span class="sev ${s}">${o.severity[s]} ${s}</span>`).join("")}</div>
+  </div>`).join("");
+  $$("#caseCards .ccard").forEach(c => c.onclick = () => selectCase(c.dataset.case));
+  const short = META ? META.cases : [];
+  $("#matrix").innerHTML = `<table class="matrix"><thead><tr><th>Evidence</th>${["SSH", "SQLi", "DNS", "C2"].map(s => `<th>${s}</th>`).join("")}</tr></thead><tbody>${d.matrix.map(r => `<tr><td class="mono small">${esc(r.folder)}</td>${r.verdicts.map(v => `<td>${v === "Not observed" ? '<span class="muted" title="Not observed">○</span>' : verdictBadge(v)}</td>`).join("")}</tr>`).join("")}</tbody></table><div class="small muted" style="margin-top:8px">Each sealed pcap is scored against all four case types (○ = not observed); only the diagonal should be detected.</div>`;
+  const rows = d.overview.map(o => ({label: o.id, parts: [["Certain", o.ratings.Certain, "var(--r-certain)"], ["Likely", o.ratings.Likely, "var(--r-likely)"], ["Inferred", o.ratings.Inferred, "var(--r-inferred)"]]}));
+  const mx = Math.max(...rows.map(r => r.parts.reduce((a, p) => a + p[1], 0)), 1);
+  $("#ratingsChart").innerHTML = `<div class="legend">${["Certain", "Likely", "Inferred"].map((k, i) => `<span><span class="sw" style="background:var(--r-${k.toLowerCase()})"></span>${k}</span>`).join("")}</div>` +
+    rows.map(r => `<div class="bar-row" style="grid-template-columns:60px 1fr 30px"><span class="mono">${esc(r.label)}</span><div style="display:flex;gap:2px;height:12px">${r.parts.filter(p => p[1]).map((p, i, a) => `<div title="${p[0]}: ${p[1]}" style="width:${p[1] / mx * 100}%;background:${p[2]};${i === a.length - 1 ? "border-radius:0 4px 4px 0" : ""}"></div>`).join("")}</div><span class="num">${r.parts.reduce((a, p) => a + p[1], 0)}</span></div>`).join("");
+  const sel = $("#docSelect");
+  sel.innerHTML = '<option value="">Project documents…</option>' + d.docs.map(x => `<option value="${esc(x.path)}">${esc(x.label)}</option>`).join("");
+  if (!SELECTED) selectCase(d.overview[0].folder);
+}
+$("#docSelect").onchange = e => { if (e.target.value) { openDoc(e.target.value, e.target.selectedOptions[0].textContent); e.target.value = ""; } };
+$("#btnCasesReport").onclick = () => CASES && CASES.report && openDoc(CASES.report, "CASES_REPORT.md");
+$("#btnRegen").onclick = async () => {
+  $("#btnRegen").disabled = true;
+  try { await api("/api/cases/regenerate", {json: {}}); $("#casesNote").innerHTML = '<div class="note">Regenerating the Case Library reports…</div>'; const sel = SELECTED; SELECTED = null; setTimeout(async () => { await loadCases(); selectCase(sel); $("#btnRegen").disabled = false; }, 1500); }
+  catch (e) { alert(e.message); $("#btnRegen").disabled = false; }
+};
+async function selectCase(folder) {
+  SELECTED = folder;
+  $$("#caseCards .ccard").forEach(c => c.classList.toggle("sel", c.dataset.case === folder));
+  const d = await api("/api/cases/" + encodeURIComponent(folder));
+  const o = CASES.overview.find(x => x.folder === folder);
+  $("#caseTitle").textContent = `${o.id.toUpperCase()} — ${o.title}`;
+  $("#caseTags").innerHTML = `<span class="tag">${esc(o.provenance)}</span> <span class="tag mono">${esc(o.mitre)}</span> <button class="btn sm" data-doc="${esc(d.reports.dir)}/REPORT.md" data-title="${esc(folder)} — REPORT.md">Generated report</button> ${d.artifacts.docs[0] ? `<button class="btn sm" data-doc="${esc(d.artifacts.docs[0].path)}" data-title="committed report.md">Committed report</button>` : ""} <button class="btn sm" id="replayCase">Replay in Real-Time</button>`;
+  $("#replayCase").onclick = () => replayInRealtime(`cases/${folder}/raw/${o.id}.pcap`);
+  renderAnalysis($("#caseAnalysis"), d.result, {artifacts: d.artifacts, reports: d.reports, modeLabel: "Case Library mode — output/cases/"});
+}
+
+// ================================================================== REAL-TIME
+let ES = null, LAST = null, RT_KIND = "live", rtOpen = new Set(), seenAlerts = new Set(), lastPostState = null, rtAnalysisDir = null;
+$$("#rtKind button").forEach(b => b.onclick = () => { RT_KIND = b.dataset.k; $$("#rtKind button").forEach(x => x.classList.toggle("on", x === b)); $("#rtLiveOpts").style.display = RT_KIND === "live" ? "" : "none"; $("#rtReplayOpts").style.display = RT_KIND === "replay" ? "" : "none"; });
+function startStream() {
+  if (ES) return;
+  ES = new EventSource("/api/live/stream");
+  ES.onmessage = e => { LAST = JSON.parse(e.data); renderLive(LAST); };
+  ES.onerror = () => { $("#rtStatus").innerHTML = '<span class="dot bad"></span><span>disconnected</span>'; };
+}
+$("#rtStart").onclick = async () => {
+  const body = RT_KIND === "live"
+    ? {kind: "live", interface: $("#rtIface").value, filter: $("#rtFilter").value.trim(), duration: +$("#rtDuration").value || 0, segment: +$("#rtSegment").value || 30, zeek: $("#rtZeek").checked}
+    : {kind: "replay", pcap: $("#rtSource").value, speed: +$("#rtSpeed").value || 20, max_gap: +$("#rtGap").value || 1.5, zeek: $("#rtZeek").checked};
+  $("#rtMsg").innerHTML = "";
+  try { await api("/api/live/start", {json: body}); seenAlerts.clear(); rtOpen.clear(); rtAnalysisDir = null; $("#rtAnalysis").innerHTML = ""; }
+  catch (e) { $("#rtMsg").innerHTML = `<div class="note err" style="margin-top:12px">${esc(e.message)}</div>`; }
+};
+$("#rtStop").onclick = async () => { $("#rtStop").disabled = true; await api("/api/live/stop", {json: {}}); };
+$("#simRun").onclick = async () => {
+  const sc = $$("#simChecks input:checked").map(i => i.value);
+  try { await api("/api/live/simulate", {json: {scenarios: sc, pause: 3}}); } catch (e) { $("#simLog").textContent = "⚠ " + e.message; }
+};
+function replayInRealtime(path) {
+  setMode("realtime");
+  $$("#rtKind button")[1].click();
+  if (![...$("#rtSource").options].some(o => o.value === path)) $("#rtSource").insertAdjacentHTML("beforeend", `<option value="${esc(path)}">${esc(path)}</option>`);
+  $("#rtSource").value = path;
+  $("#rtSource").scrollIntoView({behavior: "smooth", block: "center"});
+}
+
+function renderLive(st) {
+  const s = st.snapshot, active = st.active;
+  $("#rtDot").className = "dot " + (active ? "live" : "");
+  $("#rtStart").disabled = active || (st.post && st.post.state === "running");
+  $("#rtStop").disabled = !active;
+  $("#simRun").disabled = !(active && st.kind === "live") || st.sim.state === "running";
+  $("#simState").textContent = st.sim.state;
+  if (st.sim.log.length) { const c = $("#simLog"), atEnd = c.scrollTop + c.clientHeight >= c.scrollHeight - 20; c.textContent = st.sim.log.join("\n"); if (atEnd) c.scrollTop = c.scrollHeight; }
+  if (st.error) $("#rtMsg").innerHTML = `<div class="note err" style="margin-top:12px">${esc(st.error)}</div>`;
+  if (!s) {
+    $("#rtStatus").innerHTML = '<span class="dot"></span><span>idle — choose a source and press Start</span>';
+    $("#rtKpis").innerHTML = ""; $("#rtCases").innerHTML = caseCardsHTML(blankCases(), true);
+    $("#rtAlerts").innerHTML = '<div class="empty">No session yet</div>';
+    return;
+  }
+  $("#rtSessionName").textContent = s.session.split("/").pop();
+  const label = active ? (st.kind === "live" ? `capturing on ${s.source}` : `replaying ${String(s.source).split("/").pop()}`) : s.status;
+  $("#rtStatus").innerHTML = `<span class="dot ${active ? "live" : s.status === "error" ? "bad" : ""}"></span><span>${esc(label)}</span>`;
+  const sev = s.severity;
+  $("#rtKpis").innerHTML = `
+    <div class="kpi"><div class="l">Packets analysed</div><div class="v">${fmtN(s.packets)}</div></div>
+    <div class="kpi"><div class="l">Data volume</div><div class="v">${fmtB(s.bytes)}</div></div>
+    <div class="kpi"><div class="l">Current rate</div><div class="v">${fmtN(s.pps)} <span class="small muted">pkt/s</span></div><div class="x">${fmtB(s.bps)}/s</div></div>
+    <div class="kpi"><div class="l">Traffic window</div><div class="v">${fmtDur(s.capture_span)}</div><div class="x">packet time · up ${fmtDur(s.uptime)}</div></div>
+    <div class="kpi"><div class="l">Alerts</div><div class="v">${fmtN(s.alert_total)}</div><div class="sev-row">${SEVS.filter(k => sev[k]).map(k => `<span class="sev ${k}">${sev[k]} ${k}</span>`).join("")}</div></div>
+    <div class="kpi"><div class="l">Sealed segments</div><div class="v">${s.segments.length}</div><div class="x">${fmtB(s.segments.reduce((a, g) => a + g.size_bytes, 0))}</div></div>`;
+  $("#rtCases").innerHTML = caseCardsHTML(s.cases, true);
+  const rate = s.rate;
+  if (rate.length) lineChart($("#rtRate"), {series: [{name: "packets/s", color: "var(--s1)", values: rate.map(r => r.p)}], area: true, xfmt: (i, full) => rate[i] ? hms(rate[i].t) + (full ? " UTC" : "") : "", height: 200});
+  else $("#rtRate").innerHTML = '<div class="empty">Waiting for packets…</div>';
+  $("#rtProto").innerHTML = barsH(s.protocols.map(p => ({label: p[0], value: p[1], color: protoColor(p[0])})));
+  const fresh = new Set(s.alerts.filter(a => !seenAlerts.has(a.id)).map(a => a.id));
+  const drawAlerts = () => { $("#rtAlerts").innerHTML = alertsTable(s.alerts, rtOpen, fresh); bindAlertToggles($("#rtAlerts"), s.alerts, rtOpen, drawAlerts); };
+  drawAlerts();
+  s.alerts.forEach(a => seenAlerts.add(a.id));
+  const kc = {HTTP: "var(--s2)", DNS: "var(--s3)", SSH: "var(--s1)", TLS: "var(--s4)", TCP: "var(--s5)"};
+  $("#rtFeed").innerHTML = (s.events || []).slice().reverse().map(e => `<div><span class="muted">${hms(e.ts)}</span><span class="k" style="color:${kc[e.kind] || "#ccc"}">${esc(e.kind)}</span><span class="break">${esc(e.src)} → ${esc(e.dst)} ${esc(e.text)}</span></div>`).join("") || '<div class="empty" style="display:block">No application events yet</div>';
+  $("#rtTalkers").innerHTML = s.talkers.length ? `<table><thead><tr><th>Pair</th><th class="num">Bytes</th><th class="num">Packets</th></tr></thead><tbody>${s.talkers.map(t => `<tr><td class="mono small">${esc(t.pair)}</td><td class="num">${fmtB(t.bytes)}</td><td class="num">${fmtN(t.packets)}</td></tr>`).join("")}</tbody></table>` : '<div class="empty">—</div>';
+  $("#rtEvidence").innerHTML = `<div class="grid" style="margin:0"><div class="s6">${s.segments.length ? `<table><thead><tr><th>File</th><th>SHA-256</th><th class="num">Bytes</th><th>Sealed</th></tr></thead><tbody>${s.segments.map(g => `<tr><td class="mono small">${esc(g.file)}</td><td class="mono small break">${esc(g.sha256)}</td><td class="num">${fmtN(g.size_bytes)}</td><td class="mono small">${esc(g.sealed_utc.slice(11))}</td></tr>`).join("")}</tbody></table>` : `<div class="empty">${st.kind === "replay" ? "Replay: the source pcap is read-only; its hash is in the custody log." : "Ring-buffer segments are sealed as they close."}</div>`}</div>
+    <div class="s6"><table><thead><tr><th>UTC</th><th>Action</th><th>Item</th><th>Note</th></tr></thead><tbody>${s.custody.map(c => `<tr><td class="mono small nowrap">${esc(c.utc.slice(11))}</td><td>${esc(c.action)}</td><td class="mono small break">${esc(String(c.item).split("/").pop())}</td><td class="small muted break">${esc(c.note)}</td></tr>`).join("")}</tbody></table></div></div>`;
+  // post-session analysis
+  const p = st.post || {};
+  if (p.state && p.state !== "idle") {
+    $("#rtPostCard").style.display = "";
+    const sess = s.session.split("/").pop(), sdir = "output/realtime/" + sess;
+    if (p.state === "running") $("#rtPost").innerHTML = `<div class="small">Full analysis of the session capture: <b>${esc(p.stage)}</b> ${p.packets ? fmtN(p.packets) + " packets" : ""}</div><div class="progress indet"><div></div></div>`;
+    else if (p.state === "done") {
+      $("#rtPost").innerHTML = `<div class="row" style="margin-bottom:10px"><button class="btn primary" data-doc="${esc(p.dir)}/REPORT.md" data-title="REPORT.md">Open forensic report</button><button class="btn" data-doc="${esc(sdir)}/INCIDENT_REPORT.md" data-title="INCIDENT_REPORT.md">Live incident report</button><a class="btn" href="/api/file?dl=1&path=${encodeURIComponent(sdir + "/alerts.csv")}">alerts.csv</a></div>` + filesPanel({dir: p.dir, files: p.files});
+      if (rtAnalysisDir !== sdir) { rtAnalysisDir = sdir; loadSessionAnalysis(sdir); loadHistory(); }
+    } else if (p.state === "error") $("#rtPost").innerHTML = `<div class="note err">${esc(p.error)}</div>`;
+    else $("#rtPost").innerHTML = `<div class="note">Report skipped: ${esc(p.reason || "")}. The live incident report is still available. <button class="btn sm" data-doc="${esc(sdir)}/INCIDENT_REPORT.md" data-title="INCIDENT_REPORT.md">Open</button></div>`;
+  }
+}
+function blankCases() { return (META ? META.cases : []).map(c => ({id: c.id, title: c.title, mitre: "", rules: [], rules_fired: [], score: 0, verdict: "Not observed", severity: "", indicators: []})); }
+async function loadSessionAnalysis(dir) {
+  try {
+    const d = await api("/api/live/result?dir=" + encodeURIComponent(dir));
+    $("#rtAnalysis").innerHTML = `<div class="toolbar"><h3>Full analysis — ${esc(dir.split("/").pop())}</h3></div><div id="rtAnalysisBody"></div>`;
+    renderAnalysis($("#rtAnalysisBody"), d.result, {reports: d.reports, modeLabel: "Real-Time mode — " + dir + "/report/"});
+    $("#rtAnalysis")._redraw = $("#rtAnalysisBody")._redraw;
+  } catch (e) { $("#rtAnalysis").innerHTML = `<div class="note err">${esc(e.message)}</div>`; }
+}
+async function loadHistory() {
+  const h = await api("/api/live/history");
+  $("#rtHistory").innerHTML = h.length ? `<div class="scroll"><table><thead><tr><th>Session</th><th>Source</th><th class="num">Packets</th><th class="num">Alerts</th><th>Severity</th><th>Reports</th></tr></thead><tbody>${h.map(x => `<tr><td class="mono small">${esc(x.name)}</td><td class="small break">${esc(String(x.source || "").split("/").pop())}</td><td class="num">${fmtN(x.packets)}</td><td class="num">${fmtN(x.alerts)}</td><td>${SEVS.filter(k => x.severity && x.severity[k]).map(k => `<span class="sev ${k}">${x.severity[k]}</span>`).join(" ")}</td><td class="nowrap">${x.has_report ? `<button class="btn sm" data-doc="${esc(x.dir)}/report/REPORT.md" data-title="${esc(x.name)} REPORT.md">Report</button> <button class="btn sm" data-sess="${esc(x.dir)}">Open analysis</button>` : ""} ${x.incident ? `<button class="btn sm" data-doc="${esc(x.dir)}/INCIDENT_REPORT.md" data-title="INCIDENT_REPORT.md">Incident</button>` : ""}</td></tr>`).join("")}</tbody></table></div>` : '<div class="empty">No sessions yet</div>';
+  $$("[data-sess]", $("#rtHistory")).forEach(b => b.onclick = () => { rtAnalysisDir = b.dataset.sess; loadSessionAnalysis(b.dataset.sess); $("#rtAnalysis").scrollIntoView({behavior: "smooth"}); });
+}
+
+// ================================================================== PCAP
+let JOBS = [], JOB_SEL = null, jobTimer = null;
+const drop = $("#drop"), fileInput = $("#fileInput");
+drop.onclick = () => fileInput.click();
+drop.ondragover = e => { e.preventDefault(); drop.classList.add("over"); };
+drop.ondragleave = () => drop.classList.remove("over");
+drop.ondrop = e => { e.preventDefault(); drop.classList.remove("over"); if (e.dataTransfer.files[0]) upload(e.dataTransfer.files[0]); };
+fileInput.onchange = () => { if (fileInput.files[0]) upload(fileInput.files[0]); fileInput.value = ""; };
+function upload(file) {
+  const fd = new FormData(); fd.append("pcap", file); fd.append("provenance", $("#upProv").value); fd.append("zeek", $("#upZeek").checked ? "1" : "0");
+  $("#upProgress").style.display = ""; $("#upMsg").innerHTML = ""; $("#upStage").textContent = `Uploading ${file.name} (${fmtB(file.size)})…`;
+  const bar = $("#upBar > div"); $("#upBar").classList.remove("indet"); bar.style.width = "0";
+  const x = new XMLHttpRequest(); x.open("POST", "/api/pcap/upload"); x.setRequestHeader("X-Forensics", "1");
+  x.upload.onprogress = e => { if (e.lengthComputable) bar.style.width = (e.loaded / e.total * 100).toFixed(1) + "%"; };
+  x.onload = () => {
+    let d = {}; try { d = JSON.parse(x.responseText); } catch {}
+    if (x.status !== 200 || !d.ok) { $("#upProgress").style.display = "none"; $("#upMsg").innerHTML = `<div class="note err" style="margin-top:10px">${esc(d.error || x.statusText)}</div>`; return; }
+    JOB_SEL = d.job.id; loadJobs(); loadMeta();
+  };
+  x.onerror = () => { $("#upMsg").innerHTML = '<div class="note err">Upload failed</div>'; };
+  x.send(fd);
+}
+async function loadJobs() {
+  JOBS = await api("/api/pcap/jobs");
+  $("#jobCount").textContent = JOBS.length;
+  $("#jobList").innerHTML = JOBS.length ? `<table><thead><tr><th>Capture</th><th>Status</th><th class="num">Packets</th><th>Detected</th></tr></thead><tbody>${JOBS.map(j => `<tr class="click" data-job="${esc(j.id)}" style="${j.id === JOB_SEL ? "background:#1c2633" : ""}"><td><div class="mono small">${esc(j.name)}</div><div class="small muted">${esc(j.received_utc)}</div></td><td>${j.status === "done" ? '<span class="dot ok"></span> done' : j.status === "error" ? '<span class="dot bad"></span> error' : `<span class="dot live"></span> ${esc(j.stage)}`}</td><td class="num">${fmtN(j.packets)}</td><td>${j.verdicts ? Object.entries(j.verdicts).filter(([, v]) => v !== "Not observed").map(([k, v]) => `<span class="tag" title="${esc(v)}">${esc(k)}</span>`).join(" ") || '<span class="muted small">none</span>' : ""}</td></tr>`).join("")}</tbody></table>` : '<div class="empty">No captures analysed yet</div>';
+  $$("#jobList [data-job]").forEach(r => r.onclick = () => { JOB_SEL = r.dataset.job; loadJobs(); });
+  const running = JOBS.some(j => j.status !== "done" && j.status !== "error");
+  clearTimeout(jobTimer); if (running) jobTimer = setTimeout(loadJobs, 1000);
+  if (JOB_SEL) showJob(JOB_SEL);
+}
+let shownJob = null;
+async function showJob(id) {
+  const j = JOBS.find(x => x.id === id); if (!j) return;
+  $("#jobToolbar").style.display = "";
+  $("#jobTitle").textContent = j.name;
+  $("#jobTags").innerHTML = `<span class="tag mono">${esc((j.sha256 || "").slice(0, 16))}…</span> <span class="tag">${fmtB(j.size)}</span> <span class="tag">${esc(j.provenance)}</span>`;
+  $("#jobReplay").onclick = () => replayInRealtime(j.evidence);
+  $("#jobReplay").disabled = j.status !== "done";
+  if (j.status === "error") { $("#upProgress").style.display = "none"; $("#jobAnalysis").innerHTML = `<div class="note err">${esc(j.error)}</div>`; shownJob = null; return; }
+  if (j.status !== "done") {
+    $("#upProgress").style.display = ""; $("#upBar").classList.add("indet");
+    $("#upStage").textContent = `Analysing ${j.name}: ${j.stage}${j.packets ? " — " + fmtN(j.packets) + " packets" : ""}`;
+    $("#jobAnalysis").innerHTML = ""; shownJob = null; return;
+  }
+  if (JOB_SEL === id && JOBS.find(x => x.id === id)) { $("#upProgress").style.display = "none"; }
+  if (shownJob === id) return;
+  shownJob = id;
+  const d = await api("/api/pcap/jobs/" + encodeURIComponent(id));
+  renderAnalysis($("#jobAnalysis"), d.result, {reports: d.reports, modeLabel: "PCAP mode — " + (d.reports.dir || "")});
+}
+
+// ================================================================== boot
+window.addEventListener("resize", () => { clearTimeout(window._rz); window._rz = setTimeout(() => { const a = $(`#view-${MODE} [id$="Analysis"]`); if (a && a._redraw) a._redraw(); }, 250); });
+(async () => {
+  await loadMeta().catch(e => console.error(e));
+  loadCases();
+  loadJobs();
+  const m = location.hash.slice(1); if (["cases", "realtime", "pcap"].includes(m)) setMode(m);
+})();
+</script>
+</body>
+</html>

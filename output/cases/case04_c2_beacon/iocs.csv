@@ -1,0 +1,9 @@
+type,value,source_rule
+domain,updates.cdn-lab.test,C2-002
+ip,192.168.56.40,C2-001
+ip,192.168.56.40,C2-002
+ip,192.168.56.40,C2-003
+ip:port,203.0.113.50:8443,C2-001
+ip:port,203.0.113.51:8443,C2-001
+ip:port,203.0.113.51:8443,C2-003
+sni,updates.cdn-lab.test,C2-002

@@ -1,0 +1,11 @@
+timestamp_utc,source,destination,event,evidence_ref
+2026-11-03 13:20:00.000Z,,,First packet in capture,frame 1
+2026-11-03 13:20:04.205Z,192.168.56.10,192.168.56.30:80,ALERT WEB-005 Cleartext credentials over HTTP (medium),alert #1
+2026-11-03 13:21:35.455Z,192.168.56.10,192.168.56.30:80,ALERT WEB-002 Attack tool user agent (medium),alert #2
+2026-11-03 13:21:36.085Z,192.168.56.10,192.168.56.30:80,First SQL-injection request: GET /vulnerabilities/sqli/?id=1' OR '1'='1&Submit=Submit,frame 57
+2026-11-03 13:21:36.085Z,192.168.56.10,192.168.56.30:80,ALERT WEB-001 SQL injection attempt (high),alert #3
+2026-11-03 13:21:42.067Z,192.168.56.10,192.168.56.30:80,"SQL INTO OUTFILE staging request: /vulnerabilities/sqli/?id=1' UNION SELECT id,CONCAT_WS(',',first_name,last_name,email,phon",frame 141
+2026-11-03 13:21:42.067Z,192.168.56.10,192.168.56.30:80,ALERT WEB-003 Data staging via SQL INTO OUTFILE (critical),alert #4
+2026-11-03 13:22:12.887Z,192.168.56.30,192.168.56.10,"File download /dump/customers.csv -> HTTP 200 text/csv (28,370 B)",frame 198
+2026-11-03 13:22:12.887Z,192.168.56.10,192.168.56.30:80,ALERT WEB-004 Data exfiltration after SQL injection (critical),alert #5
+2026-11-03 13:22:12.889Z,,,Last packet in capture,frame 203

@@ -1,0 +1,5 @@
+{"ts":1797604796.346016,"host":"127.0.0.1","port_num":8080,"port_proto":"tcp","service":["HTTP"]}
+{"ts":1797604808.384639,"host":"127.0.0.1","port_num":2222,"port_proto":"tcp","service":["SSH"]}
+{"ts":1797604836.638466,"host":"127.0.0.1","port_num":8443,"port_proto":"tcp","service":["SSL"]}
+{"ts":1797604848.158236,"host":"127.0.0.2","port_num":8443,"port_proto":"tcp","service":["SSL"]}
+{"ts":1797604857.910456,"host":"127.0.0.1","port_num":53531,"port_proto":"udp","service":[""]}

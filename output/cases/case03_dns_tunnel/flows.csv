@@ -1,0 +1,2 @@
+flow_id,start_time_utc,end_time_utc,src_ip,src_port,dst_ip,dst_port,proto,service,state,orig_pkts,resp_pkts,orig_payload_bytes,resp_payload_bytes,frame_bytes,duration_s
+1,2026-11-18 18:25:25.008Z,2026-11-18 18:30:23.514Z,127.0.0.1,44651,127.0.0.1,53,udp,DNS,SF,445,445,27322,52063,116765,298.506573

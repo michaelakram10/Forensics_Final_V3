@@ -1,0 +1,4 @@
+flow_id,start_time_utc,end_time_utc,src_ip,src_port,dst_ip,dst_port,proto,service,state,orig_pkts,resp_pkts,orig_payload_bytes,resp_payload_bytes,frame_bytes,duration_s
+1,2026-11-16 16:20:54.608Z,2026-11-16 16:20:54.728Z,127.0.0.1,34416,127.0.0.1,22,tcp,SSH,SF,13,12,1227,1741,4634,0.120826
+2,2026-11-16 16:20:54.939Z,2026-11-16 16:21:14.798Z,127.0.0.1,34430,127.0.0.1,22,tcp,SSH,SF,18,24,1679,2077,6544,19.858827
+3,2026-11-16 16:21:14.796Z,2026-11-16 16:21:28.993Z,127.0.0.1,54844,127.0.0.1,22,tcp,SSH,SF,17,23,1603,1977,6236,14.196459

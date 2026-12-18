@@ -1,0 +1,8 @@
+timestamp_utc,source,destination,event,evidence_ref
+2026-11-16 16:20:54.608Z,127.0.0.1:34416,127.0.0.1:22,First SSH connection (SYN) for this pair,frame 1
+2026-11-16 16:20:54.608Z,,,First packet in capture,frame 1
+2026-11-16 16:20:54.608Z,127.0.0.1,127.0.0.1,SSH client banner 'SSH-2.0-libssh_0.12.2' (scripted / library client),frame 4
+2026-11-16 16:20:54.608Z,127.0.0.1,127.0.0.1:22,ALERT SSH-003 Scripted SSH client banner (low),alert #1
+2026-11-16 16:20:54.624Z,127.0.0.1,127.0.0.1,SSH server banner 'SSH-2.0-OpenSSH_10.6p1 Debian-1',frame 6
+2026-11-16 16:21:14.796Z,127.0.0.1,127.0.0.1:22,ALERT SSH-001 Repeated SSH authentication sessions (medium),alert #2
+2026-11-16 16:21:28.993Z,,,Last packet in capture,frame 107

@@ -1,0 +1,13 @@
+timestamp_utc,source,destination,event,evidence_ref
+2026-11-04 14:00:00.000Z,192.168.56.40,203.0.113.50:8443,"Periodic connections begin (n=26, median 55.8 s, CV 0.11)",SYN timing
+2026-11-04 14:00:00.000Z,,,First packet in capture,frame 1
+2026-11-04 14:00:00.047Z,192.168.56.40,203.0.113.50:8443,TLS ClientHello SNI 'updates.cdn-lab.test',frame 4
+2026-11-04 14:01:00.044Z,192.168.56.40,198.51.100.20:443,TLS ClientHello SNI 'www.example.test',frame 23
+2026-11-04 14:04:03.569Z,192.168.56.40,203.0.113.50:8443,ALERT C2-001 Periodic C2 beaconing (high),alert #1
+2026-11-04 14:21:04.997Z,192.168.56.40,203.0.113.51:8443,"Periodic connections begin (n=24, median 57.1 s, CV 0.09)",SYN timing
+2026-11-04 14:21:05.044Z,192.168.56.40,203.0.113.51:8443,SNI 'updates.cdn-lab.test' now served from 2 IPs,frame 658
+2026-11-04 14:21:05.044Z,192.168.56.40,updates.cdn-lab.test,ALERT C2-002 Same TLS SNI served from multiple IPs (infrastructure rotation) (medium),alert #2
+2026-11-04 14:24:45.409Z,192.168.56.40,203.0.113.51:8443,ALERT C2-001 Periodic C2 beaconing (high),alert #3
+2026-11-04 14:31:37.763Z,192.168.56.40,203.0.113.51:8443,"Large upload 86,263 B to beacon endpoint",tcp.stream 37
+2026-11-04 14:31:38.807Z,192.168.56.40,203.0.113.51:8443,ALERT C2-003 Large upload to beacon endpoint (possible exfiltration) (critical),alert #4
+2026-11-04 14:43:13.178Z,,,Last packet in capture,frame 2032

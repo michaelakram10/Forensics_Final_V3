@@ -1,0 +1,6 @@
+type,value,source_rule
+ip,127.0.0.1,SSH-001
+ip,127.0.0.1,SSH-003
+ip:port,127.0.0.1:22,SSH-001
+ip:port,127.0.0.1:22,SSH-003
+ssh-client-banner,SSH-2.0-libssh_0.12.2,SSH

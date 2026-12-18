@@ -1,0 +1,21 @@
+# tshark protocol hierarchy (regenerated live)
+
+
+===================================================================
+Protocol Hierarchy Statistics
+Filter: 
+
+frame                                    frames:955 bytes:293928
+  eth                                    frames:955 bytes:293928
+    ip                                   frames:955 bytes:293928
+      tcp                                frames:869 bytes:279945
+        data                             frames:12 bytes:1008
+        http                             frames:30 bytes:26606
+          data-text-lines                frames:13 bytes:1650
+          urlencoded-form                frames:1 bytes:281
+          media                          frames:1 bytes:21281
+        ssh                              frames:160 bytes:53421
+        tls                              frames:94 bytes:158786
+      udp                                frames:86 bytes:13983
+        dns                              frames:86 bytes:13983
+===================================================================

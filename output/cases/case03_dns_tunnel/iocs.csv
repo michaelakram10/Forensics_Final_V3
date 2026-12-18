@@ -1,0 +1,8 @@
+type,value,source_rule
+domain,947700bb73e8808cf1bcfc000159fc043e6c6d63c156c106ac2d0078337c.fd7d,DNS
+domain,b86d38264bde3c1cbcc94e8bec2d0c05e62443f7938905b7d04b44952a50.9f741f9cf17edcdde4b0ac85f7,DNS
+domain,bfaa03bb731bd0a9b82c790000532222e2e9256897372d52dcb1e2c7e01c.dd5b47730bea27887f25b55d5e135ccf423fab,DNS
+ip,127.0.0.1,DNS-001
+ip,127.0.0.1,DNS-002
+ip:port,127.0.0.1,DNS-001
+ip:port,127.0.0.1,DNS-002

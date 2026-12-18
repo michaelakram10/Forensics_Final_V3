@@ -1,0 +1,8 @@
+[sim 12:10:03Z] benign: normal web browsing and DNS lookups
+[sim 12:10:07Z] scan: TCP connect scan of 127.0.0.1 ports 20-60 (T1046)
+[sim 12:10:10Z] ssh: password brute force (12 tries) then key login on port 2222 (T1110.001)
+[sim 12:10:16Z] ssh: key-based login succeeded (simulated compromise)
+[sim 12:10:18Z] sqli: login, sqlmap-style injection, INTO OUTFILE, CSV download on 8080 (T1190, T1048.003)
+[sim 12:10:25Z] dns: dnscat2-shaped tunnel, 40 TXT/CNAME/MX queries to udp/53531 (T1071.004)
+[sim 12:10:33Z] beacon: 12 TLS beacons every ~2.0s to 127.0.0.1 then 127.0.0.2:8443, then 90 KB upload (T1071.001, T1008, T1041)
+[sim 12:11:01Z] done

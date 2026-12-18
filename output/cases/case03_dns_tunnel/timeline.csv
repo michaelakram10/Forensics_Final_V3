@@ -1,0 +1,6 @@
+timestamp_utc,source,destination,event,evidence_ref
+2026-11-18 18:25:25.008Z,127.0.0.1,127.0.0.1,First dnscat2-tagged query (155 chars),frame 1
+2026-11-18 18:25:25.008Z,127.0.0.1,127.0.0.1,ALERT DNS-001 dnscat2 DNS tunnel signature (critical),alert #1
+2026-11-18 18:25:25.008Z,,,First packet in capture,frame 1
+2026-11-18 18:25:33.099Z,127.0.0.1,127.0.0.1,ALERT DNS-002 DNS tunnelling (long / high-entropy queries) (high),alert #2
+2026-11-18 18:30:23.514Z,,,Last packet in capture,frame 890

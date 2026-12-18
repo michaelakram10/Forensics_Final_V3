@@ -1,0 +1,7 @@
+{"ts":1797604796.346016,"host":"127.0.0.1","software_type":"HTTP::BROWSER","name":"Firefox","version.major":128,"version.minor":0,"unparsed_version":"Mozilla/5.0 (X11; Linux x86_64) Firefox/128.0"}
+{"ts":1797604796.346807,"host":"127.0.0.1","host_p":8080,"software_type":"HTTP::SERVER","name":"Apache","version.major":2,"version.minor":4,"version.minor2":58,"version.addl":"Debian","unparsed_version":"Apache/2.4.58 (Debian) "}
+{"ts":1797604808.337851,"host":"127.0.0.1","software_type":"SSH::CLIENT","name":"paramiko","version.major":5,"version.minor":0,"version.minor2":0,"unparsed_version":"paramiko_5.0.0"}
+{"ts":1797604808.337851,"host":"127.0.0.1","host_p":2222,"software_type":"SSH::SERVER","name":"OpenSSH","version.major":10,"version.minor":6,"version.addl":"p2","unparsed_version":"OpenSSH_10.6p2 Debian-1"}
+{"ts":1797604817.334005,"host":"127.0.0.1","software_type":"HTTP::BROWSER","name":"Firefox","version.major":128,"version.minor":0,"unparsed_version":"Mozilla/5.0 Firefox/128.0"}
+{"ts":1797604817.343303,"host":"127.0.0.1","software_type":"HTTP::BROWSER","name":"sqlmap","version.major":1,"version.minor":8,"version.minor2":4,"version.addl":"#stable","unparsed_version":"sqlmap/1.8.4#stable (https://sqlmap.org)"}
+{"ts":1797604822.046655,"host":"127.0.0.1","software_type":"HTTP::BROWSER","name":"curl","version.major":8,"version.minor":10,"unparsed_version":"curl/8.10"}

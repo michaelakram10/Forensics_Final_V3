@@ -1,0 +1,4 @@
+Summary: total flows: 9, total bytes: 105459, total packets: 203, avg bps: 6348, avg pps: 1, avg bpp: 519
+Time window: 2026-11-03 08:20:00.000 - 2026-11-03 08:22:12.889, Duration:    00:02:12.889
+Total records processed: 9, passed: 9, Blocks skipped: 0, Bytes read: 684
+Sys: 0.1581s User: 0.0000s Wall: 0.0274s flows/second: 329.0 Runtime: 0.0274s

@@ -1,0 +1,16 @@
+#separator \x09
+#set_separator	,
+#empty_field	(empty)
+#unset_field	-
+#path	software
+#open	2026-12-18-14-45-02
+#fields	ts	host	host_p	software_type	name	version.major	version.minor	version.minor2	version.minor3	version.addl	unparsed_version
+#types	time	addr	port	enum	string	count	count	count	count	string	string
+1797604796.346016	127.0.0.1	-	HTTP::BROWSER	Firefox	128	0	-	-	-	Mozilla/5.0 (X11; Linux x86_64) Firefox/128.0
+1797604796.346807	127.0.0.1	8080	HTTP::SERVER	Apache	2	4	58	-	Debian	Apache/2.4.58 (Debian) 
+1797604808.337851	127.0.0.1	-	SSH::CLIENT	paramiko	5	0	0	-	-	paramiko_5.0.0
+1797604808.337851	127.0.0.1	2222	SSH::SERVER	OpenSSH	10	6	-	-	p2	OpenSSH_10.6p2 Debian-1
+1797604817.334005	127.0.0.1	-	HTTP::BROWSER	Firefox	128	0	-	-	-	Mozilla/5.0 Firefox/128.0
+1797604817.343303	127.0.0.1	-	HTTP::BROWSER	sqlmap	1	8	4	-	#stable	sqlmap/1.8.4#stable (https://sqlmap.org)
+1797604822.046655	127.0.0.1	-	HTTP::BROWSER	curl	8	10	-	-	-	curl/8.10
+#close	2026-12-18-14-45-02

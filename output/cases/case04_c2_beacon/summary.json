@@ -1,0 +1,2075 @@
+{
+ "schema": 3,
+ "label": "case04_c2_beacon",
+ "generated_utc": "2026-12-18 15:20:29Z",
+ "engine_seconds": 0.2,
+ "source": {
+  "path": "/home/kali/Forensics-Final/cases/case04_c2_beacon/raw/case04.pcap",
+  "name": "case04.pcap",
+  "sha256": "eb59e98b1fcf78c39cdc39ffc96d3c81dfffcc96d899f3206152e04ddf7cd675",
+  "size": 910376,
+  "capinfos": "File name:           /home/kali/Forensics-Final/cases/case04_c2_beacon/raw/case04.pcap\nFile type:           pcap\nFile encapsulation:  ether\nFile timestamp precision:  microseconds (6)\nPacket size limit:   file hdr: 65535 bytes\nNumber of packets:   2032\nFile size:           910376 bytes\nData size:           877840 bytes\nCapture duration:    2593.178417 seconds\nEarliest packet time: 2026-11-04 14:00:00.000000\nLatest packet time:   2026-11-04 14:43:13.178417\nData byte rate:      338.52 bytes/sec\nData bit rate:       2708.15 bits/sec\nAverage packet size: 432.01 bytes\nAverage packet rate: 0.78 packets/sec\nSHA256:              eb59e98b1fcf78c39cdc39ffc96d3c81dfffcc96d899f3206152e04ddf7cd675\nSHA1:                a173c9f33a93233a35e7bd358858a68fcb10eca0\nStrict time order:   True\nNumber of interfaces in file: 1\nInterface #0 info:\n                     Encapsulation = Ethernet (1 - ether)\n                     Capture length = 65535\n                     Time precision = microseconds (6)\n                     Time ticks per second = 1000000\n                     Number of stat entries = 0\n                     Number of packets = 2032"
+ },
+ "summary": {
+  "packets": 2032,
+  "bytes": 877840,
+  "first_ts": 1793800800.0,
+  "last_ts": 1793803393.178417,
+  "first_utc": "2026-11-04 14:00:00.000Z",
+  "last_utc": "2026-11-04 14:43:13.178Z",
+  "duration": 2593.178,
+  "flows": 52,
+  "hosts": 4,
+  "avg_pps": 0.78,
+  "avg_bps": 2708.2,
+  "alerts": 4,
+  "conn_states": [
+   [
+    "SF",
+    50
+   ],
+   [
+    "S0",
+    2
+   ]
+  ]
+ },
+ "protocols": [
+  [
+   "TLS",
+   2032,
+   877840
+  ]
+ ],
+ "talkers": [
+  {
+   "src": "198.51.100.20",
+   "dst": "192.168.56.40",
+   "bytes": 664370,
+   "packets": 525
+  },
+  {
+   "src": "192.168.56.40",
+   "dst": "203.0.113.51",
+   "bytes": 116181,
+   "packets": 304
+  },
+  {
+   "src": "192.168.56.40",
+   "dst": "198.51.100.20",
+   "bytes": 33673,
+   "packets": 531
+  },
+  {
+   "src": "192.168.56.40",
+   "dst": "203.0.113.50",
+   "bytes": 24682,
+   "packets": 209
+  },
+  {
+   "src": "203.0.113.51",
+   "dst": "192.168.56.40",
+   "bytes": 20544,
+   "packets": 280
+  },
+  {
+   "src": "203.0.113.50",
+   "dst": "192.168.56.40",
+   "bytes": 18390,
+   "packets": 183
+  }
+ ],
+ "hosts": [
+  {
+   "ip": "192.168.56.40",
+   "sent": 174536,
+   "recv": 703304,
+   "packets": 2032
+  },
+  {
+   "ip": "198.51.100.20",
+   "sent": 664370,
+   "recv": 33673,
+   "packets": 1056
+  },
+  {
+   "ip": "203.0.113.51",
+   "sent": 20544,
+   "recv": 116181,
+   "packets": 584
+  },
+  {
+   "ip": "203.0.113.50",
+   "sent": 18390,
+   "recv": 24682,
+   "packets": 392
+  }
+ ],
+ "services": [
+  [
+   "tcp/443",
+   1056
+  ],
+  [
+   "tcp/8443",
+   976
+  ]
+ ],
+ "timeline": {
+  "t0": 1793800800.0,
+  "bucket": 30,
+  "series": {
+   "TLS": [
+    19,
+    0,
+    148,
+    0,
+    19,
+    0,
+    19,
+    0,
+    19,
+    19,
+    0,
+    19,
+    0,
+    23,
+    21,
+    0,
+    152,
+    0,
+    19,
+    0,
+    19,
+    0,
+    19,
+    0,
+    19,
+    0,
+    19,
+    0,
+    19,
+    0,
+    19,
+    0,
+    19,
+    0,
+    19,
+    0,
+    19,
+    0,
+    3,
+    0,
+    3,
+    0,
+    19,
+    193,
+    19,
+    0,
+    19,
+    19,
+    0,
+    19,
+    0,
+    19,
+    0,
+    19,
+    141,
+    19,
+    0,
+    19,
+    0,
+    19,
+    0,
+    19,
+    0,
+    147,
+    0,
+    19,
+    0,
+    19,
+    19,
+    0,
+    241,
+    19,
+    19,
+    0,
+    19,
+    0,
+    19,
+    0,
+    19,
+    0,
+    19,
+    0,
+    19,
+    0,
+    19,
+    0,
+    238
+   ]
+  },
+  "bytes": [
+   1831,
+   0,
+   84263,
+   0,
+   1831,
+   0,
+   1831,
+   0,
+   1831,
+   1831,
+   0,
+   1831,
+   0,
+   6039,
+   3639,
+   0,
+   87025,
+   0,
+   1847,
+   0,
+   1847,
+   0,
+   1847,
+   0,
+   1847,
+   0,
+   1831,
+   0,
+   1847,
+   0,
+   1831,
+   0,
+   1831,
+   0,
+   1831,
+   0,
+   1831,
+   0,
+   162,
+   0,
+   162,
+   0,
+   1847,
+   128255,
+   1847,
+   0,
+   1831,
+   1831,
+   0,
+   1847,
+   0,
+   1847,
+   0,
+   1831,
+   91051,
+   1831,
+   0,
+   1831,
+   0,
+   1847,
+   0,
+   1847,
+   0,
+   94404,
+   0,
+   1847,
+   0,
+   1847,
+   1831,
+   0,
+   163358,
+   1847,
+   1847,
+   0,
+   1847,
+   0,
+   1831,
+   0,
+   1831,
+   0,
+   1831,
+   0,
+   1831,
+   0,
+   1847,
+   0,
+   149632
+  ]
+ },
+ "flows": [
+  {
+   "id": 1,
+   "proto": "tcp",
+   "app": "TLS",
+   "src": "192.168.56.40",
+   "sport": 49501,
+   "dst": "203.0.113.50",
+   "dport": 8443,
+   "start": 1793800800.0,
+   "start_utc": "2026-11-04 14:00:00.000Z",
+   "end_utc": "2026-11-04 14:00:00.434Z",
+   "duration": 0.43424,
+   "pkts": 19,
+   "bytes": 1831,
+   "c2s": 578,
+   "s2c": 227,
+   "c2s_pkts": 10,
+   "s2c_pkts": 9,
+   "state": "SF"
+  },
+  {
+   "id": 2,
+   "proto": "tcp",
+   "app": "TLS",
+   "src": "192.168.56.40",
+   "sport": 50104,
+   "dst": "198.51.100.20",
+   "dport": 443,
+   "start": 1793800860.012941,
+   "start_utc": "2026-11-04 14:01:00.012Z",
+   "end_utc": "2026-11-04 14:01:01.141Z",
+   "duration": 1.128448,
+   "pkts": 129,
+   "bytes": 82416,
+   "c2s": 797,
+   "s2c": 74653,
+   "c2s_pkts": 65,
+   "s2c_pkts": 64,
+   "state": "SF"
+  },
+  {
+   "id": 3,
+   "proto": "tcp",
+   "app": "TLS",
+   "src": "192.168.56.40",
+   "sport": 49502,
+   "dst": "203.0.113.50",
+   "dport": 8443,
+   "start": 1793800870.315633,
+   "start_utc": "2026-11-04 14:01:10.315Z",
+   "end_utc": "2026-11-04 14:01:10.749Z",
+   "duration": 0.43424,
+   "pkts": 19,
+   "bytes": 1847,
+   "c2s": 594,
+   "s2c": 227,
+   "c2s_pkts": 10,
+   "s2c_pkts": 9,
+   "state": "SF"
+  },
+  {
+   "id": 4,
+   "proto": "tcp",
+   "app": "TLS",
+   "src": "192.168.56.40",
+   "sport": 49503,
+   "dst": "203.0.113.50",
+   "dport": 8443,
+   "start": 1793800925.243846,
+   "start_utc": "2026-11-04 14:02:05.243Z",
+   "end_utc": "2026-11-04 14:02:05.678Z",
+   "duration": 0.43424,
+   "pkts": 19,
+   "bytes": 1831,
+   "c2s": 578,
+   "s2c": 227,
+   "c2s_pkts": 10,
+   "s2c_pkts": 9,
+   "state": "SF"
+  },
+  {
+   "id": 5,
+   "proto": "tcp",
+   "app": "TLS",
+   "src": "192.168.56.40",
+   "sport": 49504,
+   "dst": "203.0.113.50",
+   "dport": 8443,
+   "start": 1793800980.726227,
+   "start_utc": "2026-11-04 14:03:00.726Z",
+   "end_utc": "2026-11-04 14:03:01.160Z",
+   "duration": 0.43424,
+   "pkts": 19,
+   "bytes": 1831,
+   "c2s": 578,
+   "s2c": 227,
+   "c2s_pkts": 10,
+   "s2c_pkts": 9,
+   "state": "SF"
+  },
+  {
+   "id": 6,
+   "proto": "tcp",
+   "app": "TLS",
+   "src": "192.168.56.40",
+   "sport": 49505,
+   "dst": "203.0.113.50",
+   "dport": 8443,
+   "start": 1793801043.56938,
+   "start_utc": "2026-11-04 14:04:03.569Z",
+   "end_utc": "2026-11-04 14:04:04.003Z",
+   "duration": 0.43424,
+   "pkts": 19,
+   "bytes": 1831,
+   "c2s": 578,
+   "s2c": 227,
+   "c2s_pkts": 10,
+   "s2c_pkts": 9,
+   "state": "SF"
+  },
+  {
+   "id": 7,
+   "proto": "tcp",
+   "app": "TLS",
+   "src": "192.168.56.40",
+   "sport": 49506,
+   "dst": "203.0.113.50",
+   "dport": 8443,
+   "start": 1793801097.507661,
+   "start_utc": "2026-11-04 14:04:57.507Z",
+   "end_utc": "2026-11-04 14:04:57.941Z",
+   "duration": 0.43424,
+   "pkts": 19,
+   "bytes": 1831,
+   "c2s": 578,
+   "s2c": 227,
+   "c2s_pkts": 10,
+   "s2c_pkts": 9,
+   "state": "SF"
+  },
+  {
+   "id": 8,
+   "proto": "tcp",
+   "app": "TLS",
+   "src": "192.168.56.40",
+   "sport": 49507,
+   "dst": "203.0.113.50",
+   "dport": 8443,
+   "start": 1793801154.152915,
+   "start_utc": "2026-11-04 14:05:54.152Z",
+   "end_utc": "2026-11-04 14:05:54.587Z",
+   "duration": 0.434241,
+   "pkts": 19,
+   "bytes": 1831,
+   "c2s": 578,
+   "s2c": 227,
+   "c2s_pkts": 10,
+   "s2c_pkts": 9,
+   "state": "SF"
+  },
+  {
+   "id": 9,
+   "proto": "tcp",
+   "app": "TLS",
+   "src": "192.168.56.40",
+   "sport": 49508,
+   "dst": "203.0.113.50",
+   "dport": 8443,
+   "start": 1793801219.31718,
+   "start_utc": "2026-11-04 14:06:59.317Z",
+   "end_utc": "2026-11-04 14:06:59.926Z",
+   "duration": 0.609641,
+   "pkts": 23,
+   "bytes": 6039,
+   "c2s": 578,
+   "s2c": 4219,
+   "c2s_pkts": 12,
+   "s2c_pkts": 11,
+   "state": "SF"
+  },
+  {
+   "id": 10,
+   "proto": "tcp",
+   "app": "TLS",
+   "src": "192.168.56.40",
+   "sport": 49509,
+   "dst": "203.0.113.50",
+   "dport": 8443,
+   "start": 1793801225.31718,
+   "start_utc": "2026-11-04 14:07:05.317Z",
+   "end_utc": "2026-11-04 14:07:06.044Z",
+   "duration": 0.726941,
+   "pkts": 21,
+   "bytes": 3639,
+   "c2s": 2302,
+   "s2c": 203,
+   "c2s_pkts": 11,
+   "s2c_pkts": 10,
+   "state": "SF"
+  },
+  {
+   "id": 11,
+   "proto": "tcp",
+   "app": "TLS",
+   "src": "192.168.56.40",
+   "sport": 49510,
+   "dst": "203.0.113.50",
+   "dport": 8443,
+   "start": 1793801285.486795,
+   "start_utc": "2026-11-04 14:08:05.486Z",
+   "end_utc": "2026-11-04 14:08:05.921Z",
+   "duration": 0.434241,
+   "pkts": 19,
+   "bytes": 1847,
+   "c2s": 594,
+   "s2c": 227,
+   "c2s_pkts": 10,
+   "s2c_pkts": 9,
+   "state": "SF"
+  },
+  {
+   "id": 12,
+   "proto": "tcp",
+   "app": "TLS",
+   "src": "192.168.56.40",
+   "sport": 50101,
+   "dst": "198.51.100.20",
+   "dport": 443,
+   "start": 1793801307.849883,
+   "start_utc": "2026-11-04 14:08:27.849Z",
+   "end_utc": "2026-11-04 14:08:29.008Z",
+   "duration": 1.158848,
+   "pkts": 133,
+   "bytes": 85178,
+   "c2s": 981,
+   "s2c": 77015,
+   "c2s_pkts": 67,
+   "s2c_pkts": 66,
+   "state": "SF"
+  },
+  {
+   "id": 13,
+   "proto": "tcp",
+   "app": "TLS",
+   "src": "192.168.56.40",
+   "sport": 49511,
+   "dst": "203.0.113.50",
+   "dport": 8443,
+   "start": 1793801345.252638,
+   "start_utc": "2026-11-04 14:09:05.252Z",
+   "end_utc": "2026-11-04 14:09:05.686Z",
+   "duration": 0.43424,
+   "pkts": 19,
+   "bytes": 1847,
+   "c2s": 594,
+   "s2c": 227,
+   "c2s_pkts": 10,
+   "s2c_pkts": 9,
+   "state": "SF"
+  },
+  {
+   "id": 14,
+   "proto": "tcp",
+   "app": "TLS",
+   "src": "192.168.56.40",
+   "sport": 49512,
+   "dst": "203.0.113.50",
+   "dport": 8443,
+   "start": 1793801414.89696,
+   "start_utc": "2026-11-04 14:10:14.896Z",
+   "end_utc": "2026-11-04 14:10:15.331Z",
+   "duration": 0.43424,
+   "pkts": 19,
+   "bytes": 1847,
+   "c2s": 594,
+   "s2c": 227,
+   "c2s_pkts": 10,
+   "s2c_pkts": 9,
+   "state": "SF"
+  },
+  {
+   "id": 15,
+   "proto": "tcp",
+   "app": "TLS",
+   "src": "192.168.56.40",
+   "sport": 49513,
+   "dst": "203.0.113.50",
+   "dport": 8443,
+   "start": 1793801470.658688,
+   "start_utc": "2026-11-04 14:11:10.658Z",
+   "end_utc": "2026-11-04 14:11:11.092Z",
+   "duration": 0.43424,
+   "pkts": 19,
+   "bytes": 1847,
+   "c2s": 594,
+   "s2c": 227,
+   "c2s_pkts": 10,
+   "s2c_pkts": 9,
+   "state": "SF"
+  },
+  {
+   "id": 16,
+   "proto": "tcp",
+   "app": "TLS",
+   "src": "192.168.56.40",
+   "sport": 49514,
+   "dst": "203.0.113.50",
+   "dport": 8443,
+   "start": 1793801539.413418,
+   "start_utc": "2026-11-04 14:12:19.413Z",
+   "end_utc": "2026-11-04 14:12:19.847Z",
+   "duration": 0.434241,
+   "pkts": 19,
+   "bytes": 1847,
+   "c2s": 594,
+   "s2c": 227,
+   "c2s_pkts": 10,
+   "s2c_pkts": 9,
+   "state": "SF"
+  },
+  {
+   "id": 17,
+   "proto": "tcp",
+   "app": "TLS",
+   "src": "192.168.56.40",
+   "sport": 49515,
+   "dst": "203.0.113.50",
+   "dport": 8443,
+   "start": 1793801590.857705,
+   "start_utc": "2026-11-04 14:13:10.857Z",
+   "end_utc": "2026-11-04 14:13:11.291Z",
+   "duration": 0.43424,
+   "pkts": 19,
+   "bytes": 1831,
+   "c2s": 578,
+   "s2c": 227,
+   "c2s_pkts": 10,
+   "s2c_pkts": 9,
+   "state": "SF"
+  },
+  {
+   "id": 18,
+   "proto": "tcp",
+   "app": "TLS",
+   "src": "192.168.56.40",
+   "sport": 49516,
+   "dst": "203.0.113.50",
+   "dport": 8443,
+   "start": 1793801657.335064,
+   "start_utc": "2026-11-04 14:14:17.335Z",
+   "end_utc": "2026-11-04 14:14:17.769Z",
+   "duration": 0.434241,
+   "pkts": 19,
+   "bytes": 1847,
+   "c2s": 594,
+   "s2c": 227,
+   "c2s_pkts": 10,
+   "s2c_pkts": 9,
+   "state": "SF"
+  },
+  {
+   "id": 19,
+   "proto": "tcp",
+   "app": "TLS",
+   "src": "192.168.56.40",
+   "sport": 49517,
+   "dst": "203.0.113.50",
+   "dport": 8443,
+   "start": 1793801713.567708,
+   "start_utc": "2026-11-04 14:15:13.567Z",
+   "end_utc": "2026-11-04 14:15:14.001Z",
+   "duration": 0.43424,
+   "pkts": 19,
+   "bytes": 1831,
+   "c2s": 578,
+   "s2c": 227,
+   "c2s_pkts": 10,
+   "s2c_pkts": 9,
+   "state": "SF"
+  },
+  {
+   "id": 20,
+   "proto": "tcp",
+   "app": "TLS",
+   "src": "192.168.56.40",
+   "sport": 49518,
+   "dst": "203.0.113.50",
+   "dport": 8443,
+   "start": 1793801767.817545,
+   "start_utc": "2026-11-04 14:16:07.817Z",
+   "end_utc": "2026-11-04 14:16:08.251Z",
+   "duration": 0.434241,
+   "pkts": 19,
+   "bytes": 1831,
+   "c2s": 578,
+   "s2c": 227,
+   "c2s_pkts": 10,
+   "s2c_pkts": 9,
+   "state": "SF"
+  },
+  {
+   "id": 21,
+   "proto": "tcp",
+   "app": "TLS",
+   "src": "192.168.56.40",
+   "sport": 49519,
+   "dst": "203.0.113.50",
+   "dport": 8443,
+   "start": 1793801839.188777,
+   "start_utc": "2026-11-04 14:17:19.188Z",
+   "end_utc": "2026-11-04 14:17:19.623Z",
+   "duration": 0.43424,
+   "pkts": 19,
+   "bytes": 1831,
+   "c2s": 578,
+   "s2c": 227,
+   "c2s_pkts": 10,
+   "s2c_pkts": 9,
+   "state": "SF"
+  },
+  {
+   "id": 22,
+   "proto": "tcp",
+   "app": "TLS",
+   "src": "192.168.56.40",
+   "sport": 49520,
+   "dst": "203.0.113.50",
+   "dport": 8443,
+   "start": 1793801893.696006,
+   "start_utc": "2026-11-04 14:18:13.696Z",
+   "end_utc": "2026-11-04 14:18:14.130Z",
+   "duration": 0.43424,
+   "pkts": 19,
+   "bytes": 1831,
+   "c2s": 578,
+   "s2c": 227,
+   "c2s_pkts": 10,
+   "s2c_pkts": 9,
+   "state": "SF"
+  },
+  {
+   "id": 23,
+   "proto": "tcp",
+   "app": "TLS",
+   "src": "192.168.56.40",
+   "sport": 49521,
+   "dst": "203.0.113.50",
+   "dport": 8443,
+   "start": 1793801960.508436,
+   "start_utc": "2026-11-04 14:19:20.508Z",
+   "end_utc": "2026-11-04 14:19:23.508Z",
+   "duration": 3.0,
+   "pkts": 3,
+   "bytes": 162,
+   "c2s": 0,
+   "s2c": 0,
+   "c2s_pkts": 3,
+   "s2c_pkts": 0,
+   "state": "S0"
+  },
+  {
+   "id": 24,
+   "proto": "tcp",
+   "app": "TLS",
+   "src": "192.168.56.40",
+   "sport": 49522,
+   "dst": "203.0.113.50",
+   "dport": 8443,
+   "start": 1793802015.456505,
+   "start_utc": "2026-11-04 14:20:15.456Z",
+   "end_utc": "2026-11-04 14:20:18.456Z",
+   "duration": 3.0,
+   "pkts": 3,
+   "bytes": 162,
+   "c2s": 0,
+   "s2c": 0,
+   "c2s_pkts": 3,
+   "s2c_pkts": 0,
+   "state": "S0"
+  },
+  {
+   "id": 25,
+   "proto": "tcp",
+   "app": "TLS",
+   "src": "192.168.56.40",
+   "sport": 49523,
+   "dst": "203.0.113.51",
+   "dport": 8443,
+   "start": 1793802064.997746,
+   "start_utc": "2026-11-04 14:21:04.997Z",
+   "end_utc": "2026-11-04 14:21:05.431Z",
+   "duration": 0.434241,
+   "pkts": 19,
+   "bytes": 1847,
+   "c2s": 594,
+   "s2c": 227,
+   "c2s_pkts": 10,
+   "s2c_pkts": 9,
+   "state": "SF"
+  },
+  {
+   "id": 26,
+   "proto": "tcp",
+   "app": "TLS",
+   "src": "192.168.56.40",
+   "sport": 50103,
+   "dst": "198.51.100.20",
+   "dport": 443,
+   "start": 1793802109.965937,
+   "start_utc": "2026-11-04 14:21:49.965Z",
+   "end_utc": "2026-11-04 14:21:51.581Z",
+   "duration": 1.615752,
+   "pkts": 193,
+   "bytes": 128255,
+   "c2s": 786,
+   "s2c": 117047,
+   "c2s_pkts": 97,
+   "s2c_pkts": 96,
+   "state": "SF"
+  },
+  {
+   "id": 27,
+   "proto": "tcp",
+   "app": "TLS",
+   "src": "192.168.56.40",
+   "sport": 49524,
+   "dst": "203.0.113.51",
+   "dport": 8443,
+   "start": 1793802127.285704,
+   "start_utc": "2026-11-04 14:22:07.285Z",
+   "end_utc": "2026-11-04 14:22:07.719Z",
+   "duration": 0.434241,
+   "pkts": 19,
+   "bytes": 1847,
+   "c2s": 594,
+   "s2c": 227,
+   "c2s_pkts": 10,
+   "s2c_pkts": 9,
+   "state": "SF"
+  },
+  {
+   "id": 28,
+   "proto": "tcp",
+   "app": "TLS",
+   "src": "192.168.56.40",
+   "sport": 49525,
+   "dst": "203.0.113.51",
+   "dport": 8443,
+   "start": 1793802182.861393,
+   "start_utc": "2026-11-04 14:23:02.861Z",
+   "end_utc": "2026-11-04 14:23:03.295Z",
+   "duration": 0.43424,
+   "pkts": 19,
+   "bytes": 1831,
+   "c2s": 578,
+   "s2c": 227,
+   "c2s_pkts": 10,
+   "s2c_pkts": 9,
+   "state": "SF"
+  },
+  {
+   "id": 29,
+   "proto": "tcp",
+   "app": "TLS",
+   "src": "192.168.56.40",
+   "sport": 49526,
+   "dst": "203.0.113.51",
+   "dport": 8443,
+   "start": 1793802233.411807,
+   "start_utc": "2026-11-04 14:23:53.411Z",
+   "end_utc": "2026-11-04 14:23:53.846Z",
+   "duration": 0.43424,
+   "pkts": 19,
+   "bytes": 1831,
+   "c2s": 578,
+   "s2c": 227,
+   "c2s_pkts": 10,
+   "s2c_pkts": 9,
+   "state": "SF"
+  },
+  {
+   "id": 30,
+   "proto": "tcp",
+   "app": "TLS",
+   "src": "192.168.56.40",
+   "sport": 49527,
+   "dst": "203.0.113.51",
+   "dport": 8443,
+   "start": 1793802285.409116,
+   "start_utc": "2026-11-04 14:24:45.409Z",
+   "end_utc": "2026-11-04 14:24:45.843Z",
+   "duration": 0.43424,
+   "pkts": 19,
+   "bytes": 1847,
+   "c2s": 594,
+   "s2c": 227,
+   "c2s_pkts": 10,
+   "s2c_pkts": 9,
+   "state": "SF"
+  },
+  {
+   "id": 31,
+   "proto": "tcp",
+   "app": "TLS",
+   "src": "192.168.56.40",
+   "sport": 49528,
+   "dst": "203.0.113.51",
+   "dport": 8443,
+   "start": 1793802341.423792,
+   "start_utc": "2026-11-04 14:25:41.423Z",
+   "end_utc": "2026-11-04 14:25:41.858Z",
+   "duration": 0.434241,
+   "pkts": 19,
+   "bytes": 1847,
+   "c2s": 594,
+   "s2c": 227,
+   "c2s_pkts": 10,
+   "s2c_pkts": 9,
+   "state": "SF"
+  },
+  {
+   "id": 32,
+   "proto": "tcp",
+   "app": "TLS",
+   "src": "192.168.56.40",
+   "sport": 49529,
+   "dst": "203.0.113.51",
+   "dport": 8443,
+   "start": 1793802398.566523,
+   "start_utc": "2026-11-04 14:26:38.566Z",
+   "end_utc": "2026-11-04 14:26:39.000Z",
+   "duration": 0.43424,
+   "pkts": 19,
+   "bytes": 1831,
+   "c2s": 578,
+   "s2c": 227,
+   "c2s_pkts": 10,
+   "s2c_pkts": 9,
+   "state": "SF"
+  },
+  {
+   "id": 33,
+   "proto": "tcp",
+   "app": "TLS",
+   "src": "192.168.56.40",
+   "sport": 50102,
+   "dst": "198.51.100.20",
+   "dport": 443,
+   "start": 1793802439.454274,
+   "start_utc": "2026-11-04 14:27:19.454Z",
+   "end_utc": "2026-11-04 14:27:20.674Z",
+   "duration": 1.219949,
+   "pkts": 141,
+   "bytes": 91051,
+   "c2s": 774,
+   "s2c": 82663,
+   "c2s_pkts": 71,
+   "s2c_pkts": 70,
+   "state": "SF"
+  },
+  {
+   "id": 34,
+   "proto": "tcp",
+   "app": "TLS",
+   "src": "192.168.56.40",
+   "sport": 49530,
+   "dst": "203.0.113.51",
+   "dport": 8443,
+   "start": 1793802458.148393,
+   "start_utc": "2026-11-04 14:27:38.148Z",
+   "end_utc": "2026-11-04 14:27:38.582Z",
+   "duration": 0.43424,
+   "pkts": 19,
+   "bytes": 1831,
+   "c2s": 578,
+   "s2c": 227,
+   "c2s_pkts": 10,
+   "s2c_pkts": 9,
+   "state": "SF"
+  },
+  {
+   "id": 35,
+   "proto": "tcp",
+   "app": "TLS",
+   "src": "192.168.56.40",
+   "sport": 49531,
+   "dst": "203.0.113.51",
+   "dport": 8443,
+   "start": 1793802514.384987,
+   "start_utc": "2026-11-04 14:28:34.384Z",
+   "end_utc": "2026-11-04 14:28:34.819Z",
+   "duration": 0.434241,
+   "pkts": 19,
+   "bytes": 1831,
+   "c2s": 578,
+   "s2c": 227,
+   "c2s_pkts": 10,
+   "s2c_pkts": 9,
+   "state": "SF"
+  },
+  {
+   "id": 36,
+   "proto": "tcp",
+   "app": "TLS",
+   "src": "192.168.56.40",
+   "sport": 49532,
+   "dst": "203.0.113.51",
+   "dport": 8443,
+   "start": 1793802575.498837,
+   "start_utc": "2026-11-04 14:29:35.498Z",
+   "end_utc": "2026-11-04 14:29:35.933Z",
+   "duration": 0.43424,
+   "pkts": 19,
+   "bytes": 1847,
+   "c2s": 594,
+   "s2c": 227,
+   "c2s_pkts": 10,
+   "s2c_pkts": 9,
+   "state": "SF"
+  },
+  {
+   "id": 37,
+   "proto": "tcp",
+   "app": "TLS",
+   "src": "192.168.56.40",
+   "sport": 49533,
+   "dst": "203.0.113.51",
+   "dport": 8443,
+   "start": 1793802643.513721,
+   "start_utc": "2026-11-04 14:30:43.513Z",
+   "end_utc": "2026-11-04 14:30:43.947Z",
+   "duration": 0.43424,
+   "pkts": 19,
+   "bytes": 1847,
+   "c2s": 594,
+   "s2c": 227,
+   "c2s_pkts": 10,
+   "s2c_pkts": 9,
+   "state": "SF"
+  },
+  {
+   "id": 38,
+   "proto": "tcp",
+   "app": "TLS",
+   "src": "192.168.56.40",
+   "sport": 49534,
+   "dst": "203.0.113.51",
+   "dport": 8443,
+   "start": 1793802697.763042,
+   "start_utc": "2026-11-04 14:31:37.763Z",
+   "end_utc": "2026-11-04 14:31:39.781Z",
+   "duration": 2.018545,
+   "pkts": 147,
+   "bytes": 94404,
+   "c2s": 86263,
+   "s2c": 203,
+   "c2s_pkts": 74,
+   "s2c_pkts": 73,
+   "state": "SF"
+  },
+  {
+   "id": 39,
+   "proto": "tcp",
+   "app": "TLS",
+   "src": "192.168.56.40",
+   "sport": 49535,
+   "dst": "203.0.113.51",
+   "dport": 8443,
+   "start": 1793802753.114353,
+   "start_utc": "2026-11-04 14:32:33.114Z",
+   "end_utc": "2026-11-04 14:32:33.548Z",
+   "duration": 0.43424,
+   "pkts": 19,
+   "bytes": 1847,
+   "c2s": 594,
+   "s2c": 227,
+   "c2s_pkts": 10,
+   "s2c_pkts": 9,
+   "state": "SF"
+  },
+  {
+   "id": 40,
+   "proto": "tcp",
+   "app": "TLS",
+   "src": "192.168.56.40",
+   "sport": 49536,
+   "dst": "203.0.113.51",
+   "dport": 8443,
+   "start": 1793802810.019496,
+   "start_utc": "2026-11-04 14:33:30.019Z",
+   "end_utc": "2026-11-04 14:33:30.453Z",
+   "duration": 0.43424,
+   "pkts": 19,
+   "bytes": 1847,
+   "c2s": 594,
+   "s2c": 227,
+   "c2s_pkts": 10,
+   "s2c_pkts": 9,
+   "state": "SF"
+  },
+  {
+   "id": 41,
+   "proto": "tcp",
+   "app": "TLS",
+   "src": "192.168.56.40",
+   "sport": 49537,
+   "dst": "203.0.113.51",
+   "dport": 8443,
+   "start": 1793802867.641626,
+   "start_utc": "2026-11-04 14:34:27.641Z",
+   "end_utc": "2026-11-04 14:34:28.075Z",
+   "duration": 0.43424,
+   "pkts": 19,
+   "bytes": 1831,
+   "c2s": 578,
+   "s2c": 227,
+   "c2s_pkts": 10,
+   "s2c_pkts": 9,
+   "state": "SF"
+  },
+  {
+   "id": 42,
+   "proto": "tcp",
+   "app": "TLS",
+   "src": "192.168.56.40",
+   "sport": 50106,
+   "dst": "198.51.100.20",
+   "dport": 443,
+   "start": 1793802905.067088,
+   "start_utc": "2026-11-04 14:35:05.067Z",
+   "end_utc": "2026-11-04 14:35:07.048Z",
+   "duration": 1.981156,
+   "pkts": 241,
+   "bytes": 163358,
+   "c2s": 789,
+   "s2c": 149555,
+   "c2s_pkts": 121,
+   "s2c_pkts": 120,
+   "state": "SF"
+  },
+  {
+   "id": 43,
+   "proto": "tcp",
+   "app": "TLS",
+   "src": "192.168.56.40",
+   "sport": 49538,
+   "dst": "203.0.113.51",
+   "dport": 8443,
+   "start": 1793802931.129723,
+   "start_utc": "2026-11-04 14:35:31.129Z",
+   "end_utc": "2026-11-04 14:35:31.563Z",
+   "duration": 0.434241,
+   "pkts": 19,
+   "bytes": 1847,
+   "c2s": 594,
+   "s2c": 227,
+   "c2s_pkts": 10,
+   "s2c_pkts": 9,
+   "state": "SF"
+  },
+  {
+   "id": 44,
+   "proto": "tcp",
+   "app": "TLS",
+   "src": "192.168.56.40",
+   "sport": 49539,
+   "dst": "203.0.113.51",
+   "dport": 8443,
+   "start": 1793802980.149503,
+   "start_utc": "2026-11-04 14:36:20.149Z",
+   "end_utc": "2026-11-04 14:36:20.583Z",
+   "duration": 0.43424,
+   "pkts": 19,
+   "bytes": 1847,
+   "c2s": 594,
+   "s2c": 227,
+   "c2s_pkts": 10,
+   "s2c_pkts": 9,
+   "state": "SF"
+  },
+  {
+   "id": 45,
+   "proto": "tcp",
+   "app": "TLS",
+   "src": "192.168.56.40",
+   "sport": 49540,
+   "dst": "203.0.113.51",
+   "dport": 8443,
+   "start": 1793803037.284211,
+   "start_utc": "2026-11-04 14:37:17.284Z",
+   "end_utc": "2026-11-04 14:37:17.718Z",
+   "duration": 0.43424,
+   "pkts": 19,
+   "bytes": 1847,
+   "c2s": 594,
+   "s2c": 227,
+   "c2s_pkts": 10,
+   "s2c_pkts": 9,
+   "state": "SF"
+  },
+  {
+   "id": 46,
+   "proto": "tcp",
+   "app": "TLS",
+   "src": "192.168.56.40",
+   "sport": 49541,
+   "dst": "203.0.113.51",
+   "dport": 8443,
+   "start": 1793803097.897862,
+   "start_utc": "2026-11-04 14:38:17.897Z",
+   "end_utc": "2026-11-04 14:38:18.332Z",
+   "duration": 0.434241,
+   "pkts": 19,
+   "bytes": 1831,
+   "c2s": 578,
+   "s2c": 227,
+   "c2s_pkts": 10,
+   "s2c_pkts": 9,
+   "state": "SF"
+  },
+  {
+   "id": 47,
+   "proto": "tcp",
+   "app": "TLS",
+   "src": "192.168.56.40",
+   "sport": 49542,
+   "dst": "203.0.113.51",
+   "dport": 8443,
+   "start": 1793803148.929071,
+   "start_utc": "2026-11-04 14:39:08.929Z",
+   "end_utc": "2026-11-04 14:39:09.363Z",
+   "duration": 0.43424,
+   "pkts": 19,
+   "bytes": 1831,
+   "c2s": 578,
+   "s2c": 227,
+   "c2s_pkts": 10,
+   "s2c_pkts": 9,
+   "state": "SF"
+  },
+  {
+   "id": 48,
+   "proto": "tcp",
+   "app": "TLS",
+   "src": "192.168.56.40",
+   "sport": 49543,
+   "dst": "203.0.113.51",
+   "dport": 8443,
+   "start": 1793803208.430373,
+   "start_utc": "2026-11-04 14:40:08.430Z",
+   "end_utc": "2026-11-04 14:40:08.864Z",
+   "duration": 0.43424,
+   "pkts": 19,
+   "bytes": 1831,
+   "c2s": 578,
+   "s2c": 227,
+   "c2s_pkts": 10,
+   "s2c_pkts": 9,
+   "state": "SF"
+  },
+  {
+   "id": 49,
+   "proto": "tcp",
+   "app": "TLS",
+   "src": "192.168.56.40",
+   "sport": 49544,
+   "dst": "203.0.113.51",
+   "dport": 8443,
+   "start": 1793803265.993287,
+   "start_utc": "2026-11-04 14:41:05.993Z",
+   "end_utc": "2026-11-04 14:41:06.427Z",
+   "duration": 0.43424,
+   "pkts": 19,
+   "bytes": 1831,
+   "c2s": 578,
+   "s2c": 227,
+   "c2s_pkts": 10,
+   "s2c_pkts": 9,
+   "state": "SF"
+  },
+  {
+   "id": 50,
+   "proto": "tcp",
+   "app": "TLS",
+   "src": "192.168.56.40",
+   "sport": 49545,
+   "dst": "203.0.113.51",
+   "dport": 8443,
+   "start": 1793803335.365305,
+   "start_utc": "2026-11-04 14:42:15.365Z",
+   "end_utc": "2026-11-04 14:42:15.799Z",
+   "duration": 0.434241,
+   "pkts": 19,
+   "bytes": 1847,
+   "c2s": 594,
+   "s2c": 227,
+   "c2s_pkts": 10,
+   "s2c_pkts": 9,
+   "state": "SF"
+  },
+  {
+   "id": 51,
+   "proto": "tcp",
+   "app": "TLS",
+   "src": "192.168.56.40",
+   "sport": 49546,
+   "dst": "203.0.113.51",
+   "dport": 8443,
+   "start": 1793803390.951097,
+   "start_utc": "2026-11-04 14:43:10.951Z",
+   "end_utc": "2026-11-04 14:43:11.385Z",
+   "duration": 0.43424,
+   "pkts": 19,
+   "bytes": 1847,
+   "c2s": 594,
+   "s2c": 227,
+   "c2s_pkts": 10,
+   "s2c_pkts": 9,
+   "state": "SF"
+  },
+  {
+   "id": 52,
+   "proto": "tcp",
+   "app": "TLS",
+   "src": "192.168.56.40",
+   "sport": 50105,
+   "dst": "198.51.100.20",
+   "dport": 443,
+   "start": 1793803391.364763,
+   "start_utc": "2026-11-04 14:43:11.364Z",
+   "end_utc": "2026-11-04 14:43:13.178Z",
+   "duration": 1.813654,
+   "pkts": 219,
+   "bytes": 147785,
+   "c2s": 872,
+   "s2c": 135087,
+   "c2s_pkts": 110,
+   "s2c_pkts": 109,
+   "state": "SF"
+  }
+ ],
+ "flows_total": 52,
+ "ssh": {
+  "sessions": [],
+  "total": 0,
+  "pairs": [],
+  "banners": []
+ },
+ "http": {
+  "requests": [],
+  "total": 0,
+  "sqli": 0,
+  "outfile": 0,
+  "scanner": 0,
+  "creds": 0,
+  "exfil": 0,
+  "status": [],
+  "methods": [],
+  "agents": [],
+  "hosts": []
+ },
+ "dns": {
+  "queries": 0,
+  "responses": 0,
+  "unique": 0,
+  "dnscat": 0,
+  "suspicious": 0,
+  "max_len": 0,
+  "mean_len": 0,
+  "mean_entropy": 0,
+  "qtypes": [],
+  "domains": [],
+  "pairs": [],
+  "len_hist": [
+   {
+    "bin": "0\u201319",
+    "n": 0
+   },
+   {
+    "bin": "20\u201339",
+    "n": 0
+   },
+   {
+    "bin": "40\u201359",
+    "n": 0
+   },
+   {
+    "bin": "60\u201379",
+    "n": 0
+   },
+   {
+    "bin": "80\u201399",
+    "n": 0
+   },
+   {
+    "bin": "100\u2013119",
+    "n": 0
+   },
+   {
+    "bin": "120\u2013139",
+    "n": 0
+   },
+   {
+    "bin": "140\u2013159",
+    "n": 0
+   },
+   {
+    "bin": "160\u2013179",
+    "n": 0
+   },
+   {
+    "bin": "180\u2013199",
+    "n": 0
+   },
+   {
+    "bin": "200\u2013255",
+    "n": 0
+   }
+  ],
+  "samples": []
+ },
+ "tls": {
+  "sni": [
+   [
+    "updates.cdn-lab.test",
+    44
+   ],
+   [
+    "www.example.test",
+    6
+   ]
+  ],
+  "sni_ips": [
+   {
+    "sni": "updates.cdn-lab.test",
+    "ips": [
+     "203.0.113.50",
+     "203.0.113.51"
+    ]
+   },
+   {
+    "sni": "www.example.test",
+    "ips": [
+     "198.51.100.20"
+    ]
+   }
+  ],
+  "groups": [
+   {
+    "src": "192.168.56.40",
+    "dst": "203.0.113.50",
+    "dport": 8443,
+    "n": 26,
+    "median": 55.762,
+    "mad": 7.081,
+    "cv": 0.108,
+    "beacon": true,
+    "first": "2026-11-04 14:00:00.000Z",
+    "last": "2026-11-04 14:20:18.456Z",
+    "points": [
+     [
+      70.316,
+      70.316
+     ],
+     [
+      125.244,
+      54.928
+     ],
+     [
+      180.726,
+      55.482
+     ],
+     [
+      243.569,
+      62.843
+     ],
+     [
+      297.508,
+      53.938
+     ],
+     [
+      354.153,
+      56.645
+     ],
+     [
+      419.317,
+      65.164
+     ],
+     [
+      425.317,
+      6.0
+     ],
+     [
+      485.487,
+      60.17
+     ],
+     [
+      545.253,
+      59.766
+     ],
+     [
+      614.897,
+      69.644
+     ],
+     [
+      670.659,
+      55.762
+     ],
+     [
+      739.413,
+      68.755
+     ],
+     [
+      790.858,
+      51.444
+     ],
+     [
+      857.335,
+      66.477
+     ],
+     [
+      913.568,
+      56.233
+     ],
+     [
+      967.818,
+      54.25
+     ],
+     [
+      1039.189,
+      71.371
+     ],
+     [
+      1093.696,
+      54.507
+     ],
+     [
+      1160.508,
+      66.812
+     ],
+     [
+      1161.508,
+      1.0
+     ],
+     [
+      1163.508,
+      2.0
+     ],
+     [
+      1215.457,
+      51.948
+     ],
+     [
+      1216.457,
+      1.0
+     ],
+     [
+      1218.457,
+      2.0
+     ]
+    ]
+   },
+   {
+    "src": "192.168.56.40",
+    "dst": "203.0.113.51",
+    "dport": 8443,
+    "n": 24,
+    "median": 57.135,
+    "mad": 2.447,
+    "cv": 0.086,
+    "beacon": true,
+    "first": "2026-11-04 14:21:04.997Z",
+    "last": "2026-11-04 14:43:10.951Z",
+    "points": [
+     [
+      1327.286,
+      62.288
+     ],
+     [
+      1382.861,
+      55.576
+     ],
+     [
+      1433.412,
+      50.55
+     ],
+     [
+      1485.409,
+      51.997
+     ],
+     [
+      1541.424,
+      56.015
+     ],
+     [
+      1598.567,
+      57.143
+     ],
+     [
+      1658.148,
+      59.582
+     ],
+     [
+      1714.385,
+      56.237
+     ],
+     [
+      1775.499,
+      61.114
+     ],
+     [
+      1843.514,
+      68.015
+     ],
+     [
+      1897.763,
+      54.249
+     ],
+     [
+      1953.114,
+      55.351
+     ],
+     [
+      2010.019,
+      56.905
+     ],
+     [
+      2067.642,
+      57.622
+     ],
+     [
+      2131.13,
+      63.488
+     ],
+     [
+      2180.15,
+      49.02
+     ],
+     [
+      2237.284,
+      57.135
+     ],
+     [
+      2297.898,
+      60.614
+     ],
+     [
+      2348.929,
+      51.031
+     ],
+     [
+      2408.43,
+      59.501
+     ],
+     [
+      2465.993,
+      57.563
+     ],
+     [
+      2535.365,
+      69.372
+     ],
+     [
+      2590.951,
+      55.586
+     ]
+    ]
+   },
+   {
+    "src": "192.168.56.40",
+    "dst": "198.51.100.20",
+    "dport": 443,
+    "n": 6,
+    "median": 465.613,
+    "mad": 20.685,
+    "cv": 0.141,
+    "beacon": false,
+    "first": "2026-11-04 14:01:00.012Z",
+    "last": "2026-11-04 14:43:11.364Z",
+    "points": [
+     [
+      507.85,
+      447.837
+     ],
+     [
+      1309.966,
+      802.116
+     ],
+     [
+      1639.454,
+      329.488
+     ],
+     [
+      2105.067,
+      465.613
+     ],
+     [
+      2591.365,
+      486.298
+     ]
+    ]
+   }
+  ],
+  "uploads": [
+   {
+    "src": "192.168.56.40",
+    "dst": "203.0.113.51:8443",
+    "bytes": 86263,
+    "s2c": 203,
+    "start": "2026-11-04 14:31:37.763Z",
+    "duration": 2.02,
+    "app": "TLS",
+    "beacon_endpoint": true
+   }
+  ]
+ },
+ "alerts": [
+  {
+   "id": 4,
+   "rule": "C2-003",
+   "title": "Large upload to beacon endpoint (possible exfiltration)",
+   "severity": "critical",
+   "src": "192.168.56.40",
+   "dst": "203.0.113.51:8443",
+   "mitre": "T1041",
+   "count": 1,
+   "first_seen": 1793802698.807885,
+   "last_seen": 1793802698.807885,
+   "first_seen_utc": "2026-11-04 14:31:38.807Z",
+   "last_seen_utc": "2026-11-04 14:31:38.807Z",
+   "description": "51,048 B sent client->server in one session to an endpoint already flagged for beaconing.",
+   "evidence": [
+    "tcp.stream 37 up to frame 1283"
+   ],
+   "detected_wall": 0.0
+  },
+  {
+   "id": 1,
+   "rule": "C2-001",
+   "title": "Periodic C2 beaconing",
+   "severity": "high",
+   "src": "192.168.56.40",
+   "dst": "203.0.113.50:8443",
+   "mitre": "T1071.001, T1571",
+   "count": 22,
+   "first_seen": 1793801043.56938,
+   "last_seen": 1793802018.456505,
+   "first_seen_utc": "2026-11-04 14:04:03.569Z",
+   "last_seen_utc": "2026-11-04 14:20:18.456Z",
+   "description": "5 connections, median interval 59.16 s, jitter CV 0.10 (threshold 0.35).",
+   "evidence": [
+    "frame 649: connection #21",
+    "frame 650: connection #22",
+    "frame 651: connection #23",
+    "frame 652: connection #24",
+    "frame 653: connection #25",
+    "frame 654: connection #26"
+   ],
+   "detected_wall": 0.0
+  },
+  {
+   "id": 3,
+   "rule": "C2-001",
+   "title": "Periodic C2 beaconing",
+   "severity": "high",
+   "src": "192.168.56.40",
+   "dst": "203.0.113.51:8443",
+   "mitre": "T1071.001, T1571",
+   "count": 20,
+   "first_seen": 1793802285.409116,
+   "last_seen": 1793803390.951097,
+   "first_seen_utc": "2026-11-04 14:24:45.409Z",
+   "last_seen_utc": "2026-11-04 14:43:10.951Z",
+   "description": "5 connections, median interval 53.79 s, jitter CV 0.08 (threshold 0.35).",
+   "evidence": [
+    "frame 1700: connection #19",
+    "frame 1719: connection #20",
+    "frame 1738: connection #21",
+    "frame 1757: connection #22",
+    "frame 1776: connection #23",
+    "frame 1795: connection #24"
+   ],
+   "detected_wall": 0.0
+  },
+  {
+   "id": 2,
+   "rule": "C2-002",
+   "title": "Same TLS SNI served from multiple IPs (infrastructure rotation)",
+   "severity": "medium",
+   "src": "192.168.56.40",
+   "dst": "updates.cdn-lab.test",
+   "mitre": "T1008, T1568",
+   "count": 24,
+   "first_seen": 1793802065.044786,
+   "last_seen": 1793803390.998137,
+   "first_seen_utc": "2026-11-04 14:21:05.044Z",
+   "last_seen_utc": "2026-11-04 14:43:10.998Z",
+   "description": "SNI 'updates.cdn-lab.test' contacted on 2 IPs: 203.0.113.50, 203.0.113.51.",
+   "evidence": [
+    "frame 1703: SNI updates.cdn-lab.test -> 203.0.113.51",
+    "frame 1722: SNI updates.cdn-lab.test -> 203.0.113.51",
+    "frame 1741: SNI updates.cdn-lab.test -> 203.0.113.51",
+    "frame 1760: SNI updates.cdn-lab.test -> 203.0.113.51",
+    "frame 1779: SNI updates.cdn-lab.test -> 203.0.113.51",
+    "frame 1798: SNI updates.cdn-lab.test -> 203.0.113.51"
+   ],
+   "detected_wall": 0.0
+  }
+ ],
+ "severity": {
+  "critical": 1,
+  "high": 2,
+  "medium": 1,
+  "low": 0,
+  "info": 0
+ },
+ "rules_fired": [
+  "C2-001",
+  "C2-002",
+  "C2-003"
+ ],
+ "cases": [
+  {
+   "id": "case01",
+   "key": "ssh",
+   "folder": "case01_ssh_sessions",
+   "title": "SSH sessions / brute force",
+   "short": "SSH brute force",
+   "mitre": "T1110.001",
+   "rules": [
+    "SSH-001",
+    "SSH-002",
+    "SSH-003"
+   ],
+   "rules_fired": [],
+   "score": 0,
+   "verdict": "Not observed",
+   "severity": "",
+   "indicators": [],
+   "first_seen": null
+  },
+  {
+   "id": "case02",
+   "key": "web_sqli",
+   "folder": "case02_web_sqli",
+   "title": "Web SQL injection & CSV exfiltration",
+   "short": "SQLi + exfil",
+   "mitre": "T1190, T1074.001, T1048.003",
+   "rules": [
+    "WEB-001",
+    "WEB-002",
+    "WEB-003",
+    "WEB-004",
+    "WEB-005"
+   ],
+   "rules_fired": [],
+   "score": 0,
+   "verdict": "Not observed",
+   "severity": "",
+   "indicators": [],
+   "first_seen": null
+  },
+  {
+   "id": "case03",
+   "key": "dns_tunnel",
+   "folder": "case03_dns_tunnel",
+   "title": "DNS tunnelling (dnscat2)",
+   "short": "DNS tunnel",
+   "mitre": "T1071.004, T1572, T1048",
+   "rules": [
+    "DNS-001",
+    "DNS-002"
+   ],
+   "rules_fired": [],
+   "score": 0,
+   "verdict": "Not observed",
+   "severity": "",
+   "indicators": [],
+   "first_seen": null
+  },
+  {
+   "id": "case04",
+   "key": "c2_beacon",
+   "folder": "case04_c2_beacon",
+   "title": "C2 beaconing & large upload",
+   "short": "C2 beacon",
+   "mitre": "T1071.001, T1571, T1041",
+   "rules": [
+    "C2-001",
+    "C2-002",
+    "C2-003"
+   ],
+   "rules_fired": [
+    "C2-001",
+    "C2-002",
+    "C2-003"
+   ],
+   "score": 90,
+   "verdict": "Detected",
+   "severity": "critical",
+   "indicators": [
+    "192.168.56.40 \u2192 203.0.113.50:8443 n=26 median 55.8 s CV 0.11",
+    "192.168.56.40 \u2192 203.0.113.51:8443 n=24 median 57.1 s CV 0.09",
+    "upload 86,263 B to 203.0.113.51:8443",
+    "SNI updates.cdn-lab.test on 2 IPs"
+   ],
+   "first_seen": 1793801043.56938
+  }
+ ],
+ "findings": [
+  {
+   "id": "OBS-01",
+   "case": "all",
+   "claim": "2,032 packets in 52 reconstructed flows over 2593.2 s",
+   "mitre": "n/a",
+   "rating": "Certain",
+   "evidence": "tshark field export of the sealed pcap; flows.csv",
+   "why": "Counted directly from the capture; the pcap hash is recorded in the custody log."
+  },
+  {
+   "id": "OBS-02",
+   "case": "case04",
+   "claim": "26 connections 192.168.56.40 \u2192 203.0.113.50:8443 at a median interval of 55.8 s (MAD 7.1 s, CV 0.11)",
+   "mitre": "T1071.001",
+   "rating": "Certain",
+   "evidence": "SYN timestamps (beacon chart); alert C2-001",
+   "why": "Intervals are measured, not estimated."
+  },
+  {
+   "id": "OBS-03",
+   "case": "case04",
+   "claim": "24 connections 192.168.56.40 \u2192 203.0.113.51:8443 at a median interval of 57.1 s (MAD 2.4 s, CV 0.09)",
+   "mitre": "T1071.001",
+   "rating": "Certain",
+   "evidence": "SYN timestamps (beacon chart); alert C2-001",
+   "why": "Intervals are measured, not estimated."
+  },
+  {
+   "id": "OBS-04",
+   "case": "case04",
+   "claim": "TLS SNI 'updates.cdn-lab.test' contacted on 2 IPs (203.0.113.50, 203.0.113.51)",
+   "mitre": "T1008, T1568",
+   "rating": "Certain",
+   "evidence": "ClientHello SNI; alert C2-002",
+   "why": "SNI is cleartext in the handshake."
+  },
+  {
+   "id": "OBS-05",
+   "case": "case04",
+   "claim": "86,263 B uploaded in one session to beacon endpoint 203.0.113.51:8443",
+   "mitre": "T1041",
+   "rating": "Certain",
+   "evidence": "TCP payload byte count; alert C2-003",
+   "why": "Byte counts are measured."
+  },
+  {
+   "id": "INT-06",
+   "case": "case04",
+   "claim": "The upload is data exfiltration over the C2 channel",
+   "mitre": "T1041",
+   "rating": "Likely",
+   "evidence": "Upload to an endpoint already showing periodic beaconing",
+   "why": "TLS payload is encrypted; the nature of the uploaded data cannot be shown."
+  },
+  {
+   "id": "INT-07",
+   "case": "case04",
+   "claim": "Regular, low-jitter timing indicates automated C2 beaconing",
+   "mitre": "T1071.001",
+   "rating": "Likely",
+   "evidence": "Interval statistics",
+   "why": "Periodicity is measured; operator tasking is not observable."
+  }
+ ],
+ "events": [
+  {
+   "ts": 1793800800.0,
+   "utc": "2026-11-04 14:00:00.000Z",
+   "src": "192.168.56.40",
+   "dst": "203.0.113.50:8443",
+   "event": "Periodic connections begin (n=26, median 55.8 s, CV 0.11)",
+   "ref": "SYN timing"
+  },
+  {
+   "ts": 1793800800.0,
+   "utc": "2026-11-04 14:00:00.000Z",
+   "src": "",
+   "dst": "",
+   "event": "First packet in capture",
+   "ref": "frame 1"
+  },
+  {
+   "ts": 1793800800.04704,
+   "utc": "2026-11-04 14:00:00.047Z",
+   "src": "192.168.56.40",
+   "dst": "203.0.113.50:8443",
+   "event": "TLS ClientHello SNI 'updates.cdn-lab.test'",
+   "ref": "frame 4"
+  },
+  {
+   "ts": 1793800860.044981,
+   "utc": "2026-11-04 14:01:00.044Z",
+   "src": "192.168.56.40",
+   "dst": "198.51.100.20:443",
+   "event": "TLS ClientHello SNI 'www.example.test'",
+   "ref": "frame 23"
+  },
+  {
+   "ts": 1793801043.56938,
+   "utc": "2026-11-04 14:04:03.569Z",
+   "src": "192.168.56.40",
+   "dst": "203.0.113.50:8443",
+   "event": "ALERT C2-001 Periodic C2 beaconing (high)",
+   "ref": "alert #1"
+  },
+  {
+   "ts": 1793802064.997746,
+   "utc": "2026-11-04 14:21:04.997Z",
+   "src": "192.168.56.40",
+   "dst": "203.0.113.51:8443",
+   "event": "Periodic connections begin (n=24, median 57.1 s, CV 0.09)",
+   "ref": "SYN timing"
+  },
+  {
+   "ts": 1793802065.044786,
+   "utc": "2026-11-04 14:21:05.044Z",
+   "src": "192.168.56.40",
+   "dst": "203.0.113.51:8443",
+   "event": "SNI 'updates.cdn-lab.test' now served from 2 IPs",
+   "ref": "frame 658"
+  },
+  {
+   "ts": 1793802065.044786,
+   "utc": "2026-11-04 14:21:05.044Z",
+   "src": "192.168.56.40",
+   "dst": "updates.cdn-lab.test",
+   "event": "ALERT C2-002 Same TLS SNI served from multiple IPs (infrastructure rotation) (medium)",
+   "ref": "alert #2"
+  },
+  {
+   "ts": 1793802285.409116,
+   "utc": "2026-11-04 14:24:45.409Z",
+   "src": "192.168.56.40",
+   "dst": "203.0.113.51:8443",
+   "event": "ALERT C2-001 Periodic C2 beaconing (high)",
+   "ref": "alert #3"
+  },
+  {
+   "ts": 1793802697.763042,
+   "utc": "2026-11-04 14:31:37.763Z",
+   "src": "192.168.56.40",
+   "dst": "203.0.113.51:8443",
+   "event": "Large upload 86,263 B to beacon endpoint",
+   "ref": "tcp.stream 37"
+  },
+  {
+   "ts": 1793802698.807885,
+   "utc": "2026-11-04 14:31:38.807Z",
+   "src": "192.168.56.40",
+   "dst": "203.0.113.51:8443",
+   "event": "ALERT C2-003 Large upload to beacon endpoint (possible exfiltration) (critical)",
+   "ref": "alert #4"
+  },
+  {
+   "ts": 1793803393.178417,
+   "utc": "2026-11-04 14:43:13.178Z",
+   "src": "",
+   "dst": "",
+   "event": "Last packet in capture",
+   "ref": "frame 2032"
+  }
+ ]
+}

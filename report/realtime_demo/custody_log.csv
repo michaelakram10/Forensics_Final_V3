@@ -1,0 +1,11 @@
+utc,action,item,sha256,size_bytes,by,note
+2026-12-18T12:09:59Z,session-start,20261218T120959Z_live_livedemo,,0,kali,mode=live source=lo
+2026-12-18T12:09:59Z,capture-start,lo,,0,kali,dumpcap -q -i lo -b duration:30 -w 20261218T120959Z_live_livedemo/evidence/live.pcapng -f not (host 127.0.0.1 and tcp port 5000)
+2026-12-18T12:10:30Z,seal,live_00001_20261218120959.pcapng,6723193432a5f4f1c51d3b597752650898ce0445f30a707f656d42b7f61322fb,143272,kali,dumpcap ring-buffer segment
+2026-12-18T12:11:00Z,seal,live_00002_20261218121029.pcapng,c82e96689b07c2ad9cb8dafe2a0c593abf22231258bd21da12ecb7e0ab7e4a66,180660,kali,dumpcap ring-buffer segment
+2026-12-18T12:11:30Z,seal,live_00003_20261218121059.pcapng,25ad87f7dd28f33e8c214e60a51c352f741cb82715156f7fe78857ffc7f7d46f,1292,kali,dumpcap ring-buffer segment
+2026-12-18T12:12:00Z,seal,live_00004_20261218121129.pcapng,f8d8f74ab67d7b436298d45a8a2f5e52530e8e5dff02866b6d2c826f2f361aad,1292,kali,dumpcap ring-buffer segment
+2026-12-18T12:12:21Z,seal,live_00005_20261218121159.pcapng,430a3c3cc82481759a1cec424cbba1f0797332f26dfc148f2b4b7acca4c4c2e0,488,kali,dumpcap ring-buffer segment
+2026-12-18T12:12:26Z,seal,session_merged.pcap,c13b2d821a683525678615eee90c8e338690ecfc6704e00905044a4880fbaca9,308616,kali,mergecap of 5 segments (classic pcap for Zeek/nfpcapd)
+2026-12-18T12:12:26Z,capture-stop,lo,,0,kali,946 packets analysed
+2026-12-18T12:12:26Z,session-stop,20261218T120959Z_live_livedemo,,0,kali,15 alerts

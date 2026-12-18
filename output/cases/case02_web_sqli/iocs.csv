@@ -1,0 +1,13 @@
+type,value,source_rule
+ip,192.168.56.10,WEB-001
+ip,192.168.56.10,WEB-002
+ip,192.168.56.10,WEB-003
+ip,192.168.56.10,WEB-004
+ip,192.168.56.10,WEB-005
+ip:port,192.168.56.30:80,WEB-001
+ip:port,192.168.56.30:80,WEB-002
+ip:port,192.168.56.30:80,WEB-003
+ip:port,192.168.56.30:80,WEB-004
+ip:port,192.168.56.30:80,WEB-005
+uri,/dump/customers.csv,WEB
+uri,"/vulnerabilities/sqli/?id=1' UNION SELECT id,CONCAT_WS(',',first_name,last_name,email,phone,card_last4) FROM customers INTO OUTFILE '/var/www/html/dump/customers.csv'-- -&Submit=Submit",WEB

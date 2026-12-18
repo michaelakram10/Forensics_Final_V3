@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+lab/
+ground_truth/
+project.md
+# Dashboard run outputs (live sessions and uploaded pcaps are local evidence, not part of the repo).
+# output/cases/ (Case Library reports, deterministic from the sealed pcaps) IS committed.
+output/realtime/
+output/pcap/

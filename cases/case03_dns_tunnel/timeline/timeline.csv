@@ -1,0 +1,19 @@
+timestamp_utc,source,destination,event,evidence_ref
+2026-11-18 18:25:25.008,127.0.0.1:44651,127.0.0.1:53,Session first query - TXT setup frame; 155-char name; decoded frame 73 bytes; marker 0xbb73 with zero sequence,frame 1 (uid Chubce1wik6p4KDZeg)
+2026-11-18 18:25:25.144,127.0.0.1:53,127.0.0.1:44651,First DNS response - rtt 0.136774 s (largest RTT in capture); TXT answer carries hex data,frame 2 (uid Chubce1wik6p4KDZeg)
+2026-11-18 18:25:26.052,127.0.0.1:44651,127.0.0.1:53,First MX query - record-type rotation begins (TXT then MX),frame 3 (uid Chubce1wik6p4KDZeg)
+2026-11-18 18:25:33.099,127.0.0.1:44651,127.0.0.1:53,First CNAME query - third record type observed; all three types now confirmed,frame 19 (uid Chubce1wik6p4KDZeg)
+2026-11-18 18:25:38.128,127.0.0.1:44651,127.0.0.1:53,Representative early steady-state query - minimum typical 17-byte framed payload,frame 29 (uid Chubce1wik6p4KDZeg)
+2026-11-18 18:27:23.808,127.0.0.1:44651,127.0.0.1:53,Polling-rate phase 2 begins: query rate doubles from 1.01/s to 2.06/s (second dnscat2 session inferred; marker 0x9658 appears 12 ms later),Zeek dns.log: 120 queries in first 118.8 s vs 282 in next 137.2 s
+2026-11-18 18:27:23.820,127.0.0.1:44651,127.0.0.1:53,Second dnscat2 session id 0x9658 first appears (73-byte setup frame with zero sequence),frame 241 (uid Chubce1wik6p4KDZeg)
+2026-11-18 18:27:23.871,127.0.0.1:44651,127.0.0.1:53,Original session id 0xbb73 remains active immediately afterward - two concurrent logical channels,frame 242 (uid Chubce1wik6p4KDZeg)
+2026-11-18 18:27:31.488,127.0.0.1:44651,127.0.0.1:53,Longest-query burst begins - maximum 240-char name / 115 decoded bytes (MX),frame 281 (uid Chubce1wik6p4KDZeg)
+2026-11-18 18:27:31.489,127.0.0.1:53,127.0.0.1:44651,Rapid response to largest query - rtt approximately 0.000873 s (loopback),frame 282 (uid Chubce1wik6p4KDZeg)
+2026-11-18 18:27:31.540,127.0.0.1:44651,127.0.0.1:53,Second maximum 240-char query (115 decoded bytes; MX) - back-to-back large data flush,frame 283 (uid Chubce1wik6p4KDZeg)
+2026-11-18 18:27:31.591,127.0.0.1:44651,127.0.0.1:53,Third large query - 181-char name / 86 decoded bytes (CNAME) completes the burst,frame 285 (uid Chubce1wik6p4KDZeg)
+2026-11-18 18:28:28.646,127.0.0.1:44651,127.0.0.1:53,Representative middle query on session 0x9658 - 66 decoded bytes,frame 515 (uid Chubce1wik6p4KDZeg)
+2026-11-18 18:29:41.008,127.0.0.1:44651,127.0.0.1:53,Polling-rate phase 3 begins: rate returns from 2.06/s to 1.01/s (back to one inferred session),Zeek dns.log: 282 queries in 118.8-256.0 s vs 43 in final 42.5 s
+2026-11-18 18:30:22.508,127.0.0.1:53,127.0.0.1:44651,Near-final response (CNAME) - steady-state cadence continues to the end,frame 888 (uid Chubce1wik6p4KDZeg)
+2026-11-18 18:30:23.513,127.0.0.1:44651,127.0.0.1:53,Last query (MX; session 0x9658; minimum-length frame),frame 889 (uid Chubce1wik6p4KDZeg)
+2026-11-18 18:30:23.514,127.0.0.1:53,127.0.0.1:44651,Last response / capture end - Zeek conn_state SF; no explicit dnscat2 close marker visible,frame 890 (uid Chubce1wik6p4KDZeg)
+2026-11-18 18:30:23.514,127.0.0.1:44651,127.0.0.1:53,TOTALS and phase summary - 890 frames (445 queries + 445 responses); 1 UDP flow; 104305 IP bytes; 79385 L7 bytes; 8090 query hex bytes + 8067 answer hex bytes; qtypes CNAME 164 / MX 150 / TXT 131; phases: establish (frames 1-6) / steady tunnel (7-888 with large burst 281-285) / stop (889-890),uid Chubce1wik6p4KDZeg (frames 1-890)

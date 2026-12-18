@@ -1,0 +1,7 @@
+File name:           /home/kali/Forensics-Final/cases/case05_live_ssh/raw/case05.pcap
+Number of packets:   955
+File size:           309 kB
+Data size:           293 kB
+Capture duration:    170.851974 seconds
+Earliest packet time: 2026-12-18 09:39:47.558564
+Latest packet time:   2026-12-18 09:42:38.410538

@@ -1,0 +1,37 @@
+[
+  {
+    "scenario": "Port scan",
+    "first_rule": "NET-001",
+    "to_first": 0.4,
+    "alerts": 1,
+    "max_proc_ms": 62
+  },
+  {
+    "scenario": "SSH brute force",
+    "first_rule": "SSH-003",
+    "to_first": 1.2,
+    "alerts": 3,
+    "max_proc_ms": 53
+  },
+  {
+    "scenario": "SQL injection",
+    "first_rule": "WEB-005",
+    "to_first": 0.7,
+    "alerts": 5,
+    "max_proc_ms": 222
+  },
+  {
+    "scenario": "DNS tunnel",
+    "first_rule": "DNS-001",
+    "to_first": 0.9,
+    "alerts": 2,
+    "max_proc_ms": 191
+  },
+  {
+    "scenario": "C2 beacon",
+    "first_rule": "C2-001",
+    "to_first": 9.4,
+    "alerts": 4,
+    "max_proc_ms": 190
+  }
+]
